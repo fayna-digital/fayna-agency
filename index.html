@@ -3,212 +3,172 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fayna Digital — CRM, автоматизація і реклама для бізнесу</title>
-<meta name="description" content="Впроваджуємо Odoo CRM, чат-боти й автоматизацію, ведемо рекламу. Заявки не губляться, менеджери працюють за правилами, ви бачите цифри.">
-<meta property="og:title" content="Fayna Digital — Business OS для вашого бізнесу">
-<meta property="og:description" content="CRM, автоматизація і реклама як одна система: від заявки до оплати й аналітики.">
+<title>Fayna Digital — системний маркетинг і продажі на базі Odoo CRM</title>
+<meta name="description" content="Будуємо системний маркетинг та продажі на базі Odoo CRM та SendPulse. Штучний інтелект кваліфікує ліди та гріє базу, а команда працює з готовими до покупки клієнтами.">
+<meta property="og:title" content="Fayna Digital — збільшуємо продажі, а не ваш робочий час">
+<meta property="og:description" content="Системний маркетинг, Odoo CRM та AI-автоматизація. Від власників бізнесу — для власників бізнесу.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fayna.agency/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312181f'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial' font-size='38' font-weight='700' fill='%23f6f3ee' text-anchor='middle'%3Ef%3C/text%3E%3C/svg%3E">
+<meta property="og:image" content="https://fayna.agency/assets/img/founders.webp">
+<link rel="icon" href="assets/img/logo.png">
 <style>
 :root{
-  --paper:#f6f3ee;
-  --card:#fffdfa;
-  --ink:#12181f;
-  --muted:#5b6572;
-  --line:#ded7c9;
-  --accent:#c9502a;
-  --accent-dark:#a63f20;
-  --green:#1c5f4f;
-  --radius:16px;
-  --max:1080px;
+  --forest:#285642;
+  --forest-dark:#1d4032;
+  --green:#629A7C;
+  --gold:#F7CB74;
+  --gold-dark:#e0ac4e;
+  --light:#F0F6F2;
+  --ink:#1c2a24;
+  --muted:#5c6b63;
+  --line:#d8e4dc;
+  --white:#ffffff;
+  --radius:18px;
+  --max:1140px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  font-size:17px;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
+  margin:0;background:var(--white);color:var(--ink);
+  font-family:Arial,Helvetica,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
 }
 a{color:inherit}
-img{max-width:100%}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:99}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--forest);color:#fff;padding:10px 16px;z-index:99}
 .skip:focus{left:12px;top:12px}
-header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(246,243,238,.92);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:14px}
-.logo{font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}
-.logo span{color:var(--accent)}
-.nav-links{display:flex;gap:22px;align-items:center}
-.nav-links a{text-decoration:none;font-size:15px;color:var(--muted)}
-.nav-links a:hover{color:var(--ink)}
+.topbar{background:var(--forest);color:var(--gold);font-size:13px;letter-spacing:.04em;padding:9px 0;text-align:center}
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:12px}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{height:46px;width:auto}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{text-decoration:none;font-size:15px;color:var(--muted);font-weight:600}
+.nav-links a:hover{color:var(--forest)}
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  gap:8px;padding:13px 22px;border-radius:999px;
-  font-weight:600;font-size:16px;text-decoration:none;
-  border:1px solid transparent;cursor:pointer;
-  transition:transform .15s ease, background .15s ease;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 24px;border-radius:999px;font-weight:700;font-size:16px;
+  text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,transform .15s;
 }
 .btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-primary:hover{background:var(--accent-dark)}
-.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
-.btn-small{padding:9px 16px;font-size:14px}
-section{padding:74px 0}
-section[id]{scroll-margin-top:80px}
-.eyebrow{
-  display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--accent);font-weight:700;margin-bottom:14px;
-}
-h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em}
-h1{font-size:clamp(34px,5.4vw,62px);font-weight:800}
-h2{font-size:clamp(27px,3.6vw,40px);font-weight:800}
-h3{font-size:20px;font-weight:700}
+.btn-primary{background:var(--forest);color:#fff}
+.btn-primary:hover{background:var(--forest-dark)}
+.btn-gold{background:var(--gold);color:var(--forest-dark)}
+.btn-gold:hover{background:var(--gold-dark)}
+.btn-outline{border-color:var(--forest);color:var(--forest);background:transparent}
+.btn-outline:hover{background:var(--light)}
+.btn-small{padding:10px 18px;font-size:14px}
+section{padding:78px 0}
+section[id]{scroll-margin-top:84px}
+.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:14px}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em;color:var(--forest-dark)}
+h1{font-size:clamp(34px,5vw,60px);font-weight:800}
+h2{font-size:clamp(27px,3.4vw,42px);font-weight:800}
+h3{font-size:22px;font-weight:700}
 p{margin:0 0 16px}
-.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:44ch}
-.hero{padding:64px 0 40px}
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
-.hero ul{list-style:none;padding:0;margin:26px 0}
-.hero li{position:relative;padding-left:30px;margin-bottom:10px}
-.hero li::before{
-  content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;
-  border-radius:50%;background:var(--green);
-}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:46ch}
+.hero{padding:56px 0 64px;background:var(--light)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero .sub{font-size:18px;font-weight:700;color:var(--forest);margin:18px 0 12px}
+.hero ul{list-style:none;padding:0;margin:24px 0}
+.hero li{position:relative;padding-left:30px;margin-bottom:10px;color:var(--ink)}
+.hero li::before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:800}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
-.micro{font-size:14px;color:var(--muted);margin-top:12px;max-width:36ch}
-.flow-card{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:22px;box-shadow:0 20px 45px -32px rgba(18,24,31,.45);
+.micro{font-size:14px;color:var(--muted);margin-top:14px;max-width:40ch}
+.hero-photo{position:relative}
+.hero-photo img{border-radius:26px;box-shadow:0 30px 60px -40px rgba(40,86,66,.7);width:100%;height:auto;max-height:620px;object-fit:cover}
+.hero-photo .caption{
+  position:absolute;left:18px;right:18px;bottom:18px;background:rgba(40,86,66,.9);
+  color:#fff;font-size:13.5px;padding:10px 14px;border-radius:12px;
 }
-.flow-card .title{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-.flow{display:flex;flex-direction:column;gap:0}
-.flow-step{
-  display:flex;align-items:center;gap:12px;padding:11px 0;
-  border-bottom:1px dashed var(--line);font-weight:600;font-size:15px;
-}
-.flow-step:last-child{border-bottom:0}
-.flow-step b{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;
-  font-size:12px;flex:0 0 26px;
-}
-.geo{
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  padding:16px 0;color:var(--muted);font-size:15px;
-}
-.grid{display:grid;gap:18px}
-.g3{grid-template-columns:repeat(3,1fr)}
+.grid{display:grid;gap:20px}
 .g2{grid-template-columns:repeat(2,1fr)}
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:26px;
-}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
 .card p:last-child{margin-bottom:0}
-.card .num{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.1em}
-.card .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.pain{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line)}
-.pain:last-child{border-bottom:0}
-.pain .mark{color:var(--accent);font-weight:800;font-size:20px;line-height:1.2}
-.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
-.chip{
-  background:var(--card);border:1px solid var(--line);border-radius:999px;
-  padding:9px 16px;font-weight:600;font-size:15px;
-}
-.list-check{list-style:none;padding:0;margin:22px 0 0}
-.list-check li{position:relative;padding-left:32px;margin-bottom:14px}
-.list-check li::before{
-  content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:800;
-}
-.pkg{display:flex;flex-direction:column;height:100%}
-.pkg h3{margin-bottom:6px}
-.pkg .for{font-size:14px;color:var(--muted);margin-bottom:14px}
-.pkg ul{list-style:none;padding:0;margin:0 0 20px;flex:1}
-.pkg li{padding-left:22px;position:relative;margin-bottom:8px;font-size:15px}
-.pkg li::before{content:"—";position:absolute;left:0;color:var(--accent)}
-.pkg .result{font-size:14px;color:var(--green);font-weight:600;margin-bottom:18px}
-.pkg-featured{border:2px solid var(--accent);grid-column:span 2}
-.pkg-featured .kicker{color:var(--accent)}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.step b{display:block;font-size:13px;color:var(--accent);letter-spacing:.1em;margin-bottom:8px}
-.step span{font-size:15px;font-weight:600}
-.person{display:flex;gap:16px;align-items:flex-start}
-.avatar{
-  width:56px;height:56px;border-radius:50%;flex:0 0 56px;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--ink);color:#fff;font-weight:700;font-size:18px;
-}
-.person .role{font-size:14px;color:var(--accent);font-weight:600;margin-bottom:6px}
-.person p{font-size:15px;color:var(--muted);margin:0}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.story-img{width:100%;height:520px;object-fit:cover;border-radius:20px}
+.case{overflow:hidden;padding:0}
+.case img{width:100%;height:340px;object-fit:cover;object-position:top center}
+.case img.portrait{object-position:center 30%}
+.case .body{padding:24px}
+.case h3{margin-bottom:8px;font-size:20px}
+.case p{font-size:15.5px;color:var(--muted);margin:0}
+.band{background:var(--forest);color:#fff;text-align:center}
+.band h2{color:#fff;max-width:22ch;margin:0 auto 18px}
+.band p{color:#d9e7de;max-width:60ch;margin:0 auto 26px}
+.band-gold{background:var(--gold);color:var(--forest-dark)}
+.band-gold h2{color:var(--forest-dark)}
+.band-gold p{color:#4a5a4f}
+.eco-cards .card{background:var(--light);border-color:#cfe0d5}
+.eco-cards h3{color:var(--forest);margin-bottom:8px}
+.eco-cards p{font-size:15.5px;color:var(--muted);margin:0}
+.flow-shot{margin-top:28px;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.stack img{border-radius:14px;border:1px solid var(--line);width:100%;height:auto}
 details{border-bottom:1px solid var(--line);padding:18px 0}
-details summary{
-  cursor:pointer;font-weight:600;font-size:17px;list-style:none;
-  display:flex;justify-content:space-between;gap:16px;align-items:center;
-}
+details summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;color:var(--forest-dark)}
 details summary::-webkit-details-marker{display:none}
-details summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+details summary::after{content:"+";color:var(--green);font-size:24px;line-height:1}
 details[open] summary::after{content:"–"}
 details p{margin:12px 0 0;color:var(--muted)}
-.final{
-  background:var(--ink);color:#f6f3ee;border-radius:24px;padding:44px;
-  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;
-}
-.final h2{color:#fff}
-.final p{color:#c8c3ba}
-.final .eyebrow{color:#e08a6a}
+.price{display:flex;flex-direction:column;height:100%}
+.price .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:10px}
+.price p{color:var(--muted);font-size:15.5px;flex:1}
+.price .offer{color:var(--forest);font-weight:700;font-size:15px;margin:0 0 18px}
+.price h3{margin-bottom:10px}
+.portal{background:var(--light);border-radius:24px;padding:44px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;text-align:left;align-items:start}
+.portal h2{font-size:clamp(24px,2.6vw,34px)}
+.portal p{color:var(--muted);margin:0}
 form{display:grid;gap:14px}
-label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
-input,textarea{
-  width:100%;padding:13px 14px;border-radius:10px;border:1px solid #3a434d;
-  background:#1b222a;color:#fff;font:inherit;font-size:15px;
-}
-input:focus,textarea:focus{outline:2px solid #e08a6a;outline-offset:1px}
+label{font-size:14px;font-weight:700;display:block;margin-bottom:6px}
+input,textarea{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #bfd2c6;background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px}
 textarea{min-height:92px;resize:vertical}
-form .btn{width:100%;margin-top:4px}
-.form-note{font-size:12.5px;color:#9aa1aa;margin:0}
-footer{padding:46px 0 60px;color:var(--muted);font-size:14px}
-.foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
-.foot a{text-decoration:none}
-.foot a:hover{color:var(--ink)}
-@media (max-width:900px){
-  .hero-grid,.split,.final{grid-template-columns:1fr}
-  .g3{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .pkg-featured{grid-column:span 2}
+.form-note{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+footer{background:var(--forest-dark);color:#cfe0d5;padding:46px 0 40px;font-size:14px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .brand{color:#fff;font-weight:700;font-size:18px;margin-bottom:8px}
+footer .muted{color:#9db8a7;font-size:13px;line-height:1.7}
+@media (max-width:960px){
+  .hero-grid,.story,.contact-grid{grid-template-columns:1fr}
+  .g3,.g4,.stack{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .portal{grid-template-columns:1fr;padding:30px}
 }
 @media (max-width:640px){
   section{padding:56px 0}
   .nav-links{display:none}
-  .g3,.g2,.steps{grid-template-columns:1fr}
-  .pkg-featured{grid-column:span 1}
-  .final{padding:28px;border-radius:18px}
-  body{font-size:16px}
+  .g2,.g3,.g4,.stack{grid-template-columns:1fr}
+  .story-img{height:380px}
+  .foot{grid-template-columns:1fr}
+  .hero-photo img{max-height:none}
+  .logo img{height:38px}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#contact">До форми</a>
 
+<div class="topbar">🇵🇱 ПОЛЬСЬКА АГЕНЦІЯ &nbsp;|&nbsp; 🇺🇦 УКРАЇНСЬКА КОМАНДА &nbsp;|&nbsp; 🇪🇺 ПРАЦЮЄМО З ЄС</div>
+
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top">fayna<span>.</span></a>
+    <a class="logo" href="#top" aria-label="Fayna Digital">
+      <img src="assets/img/logo.png" alt="Fayna Digital" width="354" height="130">
+    </a>
     <nav class="nav-links" aria-label="Головна навігація">
-      <a href="#solutions">Рішення</a>
-      <a href="#packages">Пакети</a>
-      <a href="#process">Процес</a>
+      <a href="#cases">Кейси</a>
+      <a href="#services">Послуги</a>
       <a href="#faq">FAQ</a>
+      <a href="#contact">Контакти</a>
     </nav>
-    <a class="btn btn-primary btn-small" href="#contact">Записатись</a>
+    <a class="btn btn-primary btn-small" href="#contact">Записатися на розбір</a>
   </div>
 </header>
 
@@ -217,321 +177,237 @@ footer{padding:46px 0 60px;color:var(--muted);font-size:14px}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Fayna Digital · Business OS</span>
       <h1>Збільшуємо продажі, а не ваш робочий час</h1>
-      <p class="lead">Впроваджуємо систему на базі Odoo CRM, автоматизацій і реклами. Заявки не губляться, менеджери працюють за правилами, ви бачите цифри.</p>
+      <p class="sub">Будуємо системний маркетинг та продажі на базі Odoo CRM та SendPulse</p>
+      <p>Штучний інтелект кваліфікує ліди та гріє базу, а команда працює виключно з готовими до покупки клієнтами.</p>
       <ul>
-        <li>Єдиний облік звернень, клієнтів і оплат</li>
-        <li>Автоматичні задачі й нагадування менеджерам</li>
+        <li>Єдиний облік лідів і оплат у CRM</li>
+        <li>Автоматичний супровід клієнта (follow-up) та контроль менеджерів</li>
         <li>Наскрізна аналітика: видно, що приносить гроші</li>
       </ul>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#contact">Записатись на розбір 45 хв</a>
-        <a class="btn btn-ghost" href="#packages">Подивитись пакети</a>
+        <a class="btn btn-primary" href="#contact">Записатися на розбір 45 хв</a>
+        <a class="btn btn-outline" href="#cases">Подивитися кейси</a>
       </div>
-      <p class="micro">На розборі отримаєте план дій, пріоритети й оцінку, що дасть найбільший ефект.</p>
+      <p class="micro">Отримаєте план дій, пріоритети та оцінку «що дасть найбільший ефект»</p>
     </div>
-    <aside class="flow-card" aria-label="Схема системи">
-      <div class="title">Один потік замість хаосу</div>
-      <div class="flow">
-        <div class="flow-step"><b>1</b>Трафік</div>
-        <div class="flow-step"><b>2</b>Лід</div>
-        <div class="flow-step"><b>3</b>CRM</div>
-        <div class="flow-step"><b>4</b>Авто-дотик</div>
-        <div class="flow-step"><b>5</b>Продаж</div>
-        <div class="flow-step"><b>6</b>Аналітика</div>
-        <div class="flow-step"><b>7</b>Повторні продажі</div>
-      </div>
-    </aside>
-  </div>
-</section>
-
-<div class="geo">
-  <div class="wrap">Працюємо з бізнесами в Україні та Європі. Онлайн, без привʼязки до міста.</div>
-</div>
-
-<section id="solutions">
-  <div class="wrap">
-    <span class="eyebrow">Кому підходить</span>
-    <h2>Три ситуації, у яких ми даємо найбільший ефект</h2>
-    <div class="grid g3" style="margin-top:32px">
-      <div class="card">
-        <div class="kicker">Сервісні бізнеси</div>
-        <h3>Заявок багато, порядку немає</h3>
-        <p>Люди пишуть в Instagram, Telegram і на дзвінки. Обробка «як вийшло», частина звернень просто зникає.</p>
-      </div>
-      <div class="card">
-        <div class="kicker">E-commerce</div>
-        <h3>Потрібні повторні продажі</h3>
-        <p>Клієнти є, але без сегментації й дотиків купують один раз. Окупність реклами не видно.</p>
-      </div>
-      <div class="card">
-        <div class="kicker">B2B</div>
-        <h3>Довгі угоди без контролю</h3>
-        <p>Потрібні етапи, відповідальні й прогноз продажів, а не таблиця, яку ніхто не оновлює.</p>
-      </div>
+    <div class="hero-photo">
+      <img src="assets/img/founders.webp" alt="Iryna та Volodymyr Shevchenko, засновники Fayna Digital" width="1277" height="1920">
+      <div class="caption">Мережа таборів CampScout, яку ми масштабували</div>
     </div>
-    <p class="micro" style="max-width:60ch">Якщо ваш бізнес не в цих трьох — на розборі скажемо прямо, чи є сенс, і що буде найкращим стартом.</p>
   </div>
 </section>
 
 <section>
-  <div class="wrap split">
+  <div class="wrap story">
     <div>
-      <span class="eyebrow">Де втрачаються гроші</span>
-      <h2>Бізнес втрачає прибуток не на рекламі</h2>
-      <p class="lead">Він втрачає його між рекламою і оплатою. Саме там ми наводимо порядок.</p>
+      <span class="eyebrow">Про нас</span>
+      <h2>Від власників бізнесу — для власників бізнесу</h2>
+      <p>Першим кейсом став наш власний бізнес. Агенція Fayna Digital виникла не в теорії, а в реальному «бою» — під час масштабування нашої мережі дитячих таборів.</p>
+      <p>Ми втрачали бюджети, клієнтів і час через «фахівців», які обіцяли результати, але не давали їх. Тому нам довелося розібратися у всьому самостійно: від реклами до архітектури продажів.</p>
+      <p>Наше рішення: ми створили власну цифрову екосистему на базі Odoo та AI. Вона впорядкувала хаос, автоматизувала тисячі заявок і стала фундаментом нашого успіху.</p>
+      <p>Тепер ми переносимо цей досвід у ваш бізнес, щоб ви не платили за чужі помилки.</p>
     </div>
-    <div>
-      <div class="pain"><span class="mark">01</span><div><strong>Люди розкидані по месенджерах.</strong> Немає єдиного обліку, статусів і відповідальних.</div></div>
-      <div class="pain"><span class="mark">02</span><div><strong>Менеджери відповідають коли згадають.</strong> Немає SLA, задач і контролю.</div></div>
-      <div class="pain"><span class="mark">03</span><div><strong>Реклама дає заявки, але не продажі.</strong> Немає дотику, прогріву й повторних продажів.</div></div>
-      <div class="pain"><span class="mark">04</span><div><strong>Немає наскрізної аналітики.</strong> Масштабуватись страшно, бо окупність «на око».</div></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <span class="eyebrow">Рішення</span>
-    <h2>Система, де маркетинг і продажі працюють як один механізм</h2>
-    <p class="lead">Ми збираємо Business OS на базі CRM та автоматизацій, щоб заявки перетворювались в оплати, а ви бачили цифри.</p>
-    <div class="chips">
-      <span class="chip">Трафік</span>
-      <span class="chip">Лід</span>
-      <span class="chip">CRM</span>
-      <span class="chip">Авто-дотик</span>
-      <span class="chip">Продаж</span>
-      <span class="chip">Аналітика</span>
-      <span class="chip">Повторні продажі</span>
-    </div>
-    <p>Це не «просто реклама» і не «просто CRM». Це процес, який зʼєднує залучення клієнта, продаж і контроль результату.</p>
-    <ul class="list-check">
-      <li>Усі звернення в одному місці: статуси, етапи, відповідальні</li>
-      <li>Автоматичні задачі та нагадування, щоб не губити оплати</li>
-      <li>Авто-дотики в месенджерах, email і SMS, де це доречно</li>
-      <li>Дашборд: люди → угоди → оплати → окупність</li>
-      <li>Прозора робота команди: регламенти й навчання</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <span class="eyebrow">Практика</span>
-    <h2>Системи, які ми вже побудували</h2>
-    <div class="grid g3" style="margin-top:32px">
-      <div class="card">
-        <div class="kicker">Туризм</div>
-        <h3>CampScout</h3>
-        <p>Odoo CRM, сайт, онлайн-бронювання, оплати й документи в одному контурі. Заявка проходить шлях від форми до менеджера без ручного перенесення.</p>
-      </div>
-      <div class="card">
-        <div class="kicker">B2B-платформа</div>
-        <h3>Bookcamp</h3>
-        <p>Кабінети організаторів, табори, зміни й бронювання з ролями доступу. Окремий контур для партнерів і комісій.</p>
-      </div>
-      <div class="card">
-        <div class="kicker">AI та автоматизація</div>
-        <h3>Внутрішні агенти</h3>
-        <p>Автоматичний розбір пошти, контроль звернень і звіти. Менше ручної роботи, швидша реакція на клієнта.</p>
-      </div>
+    <div class="story-photo">
+      <img class="story-img" src="assets/img/camp-1.webp" alt="Діти на таборі CampScout біля моря" width="1600" height="900" loading="lazy">
     </div>
   </div>
 </section>
 
-<section id="packages">
+<section id="cases" style="background:var(--light)">
   <div class="wrap">
-    <span class="eyebrow">Пакети</span>
-    <h2>Оберіть формат старту</h2>
-    <p class="lead">Вартість залежить від обсягу. Фіксуємо її після розбору, у договорі.</p>
-    <div class="grid g2" style="margin-top:32px">
-
-      <div class="card pkg">
-        <div class="kicker">Пакет 1</div>
-        <h3>SMM Basic</h3>
-        <p class="for">Для бізнесу, якому потрібні регулярність і нормальний вигляд профілю.</p>
-        <ul>
-          <li>Аудит сторінки й план на 30 днів</li>
-          <li>Контент-стратегія: рубрики, тон, теми</li>
-          <li>Контент-план і публікації</li>
-          <li>Шаблони оформлення</li>
-          <li>Модерація коментарів і повідомлень</li>
-        </ul>
-        <p class="result">Профіль виглядає професійно, контент системний.</p>
-        <a class="btn btn-ghost btn-small" href="#contact">Обговорити</a>
-      </div>
-
-      <div class="card pkg">
-        <div class="kicker">Пакет 2</div>
-        <h3>SMM + Meta Ads</h3>
-        <p class="for">Для бізнесу, якому потрібні заявки з реклами.</p>
-        <ul>
-          <li>Все з SMM Basic</li>
-          <li>Підготовка оферу й креативів</li>
-          <li>Запуск і ведення кампаній FB та IG</li>
-          <li>Базова аналітика: UTM і конверсії</li>
-          <li>Звіт: CPL, CTR, витрати, висновки</li>
-        </ul>
-        <p class="result">Стабільний потік звернень і зрозуміла статистика.</p>
-        <a class="btn btn-ghost btn-small" href="#contact">Обговорити</a>
-      </div>
-
-      <div class="card pkg">
-        <div class="kicker">Пакет 3</div>
-        <h3>Chatbot Starter</h3>
-        <p class="for">Для тих, хто тоне в повідомленнях і хоче автоматичний запис.</p>
-        <ul>
-          <li>Сценарій: FAQ, збір контактів, кваліфікація</li>
-          <li>Меню, гілки, теги, сегментація</li>
-          <li>Передача ліда в CRM або таблицю</li>
-          <li>Тестування й запуск</li>
-          <li>Інструкція для команди</li>
-        </ul>
-        <p class="result">Бот відповідає і збирає заявки 24/7.</p>
-        <a class="btn btn-ghost btn-small" href="#contact">Обговорити</a>
-      </div>
-
-      <div class="card pkg">
-        <div class="kicker">Пакет 4</div>
-        <h3>CRM Setup</h3>
-        <p class="for">Для бізнесу, де заявки є, а контролю немає.</p>
-        <ul>
-          <li>Аудит процесу продажів і схема воронки</li>
-          <li>Налаштування етапів, полів, задач, прав</li>
-          <li>Підключення джерел лідів</li>
-          <li>Імпорт контактів</li>
-          <li>Звіти, інструкція й навчання</li>
-        </ul>
-        <p class="result">Кожна заявка має статус і відповідального. 7–14 днів.</p>
-        <a class="btn btn-ghost btn-small" href="#contact">Обговорити</a>
-      </div>
-
-      <div class="card pkg pkg-featured">
-        <div class="kicker">Рекомендований</div>
-        <h3>Sales System Bundle</h3>
-        <p class="for">Для тих, кому потрібен керований потік заявок, а не просто охоплення.</p>
-        <ul>
-          <li>SMM + Meta Ads</li>
-          <li>Chatbot Starter з кваліфікацією</li>
-          <li>Інтеграція з CRM або таблицею</li>
-          <li>Автоматизація дотиків</li>
-          <li>Дашборд і звітність</li>
-        </ul>
-        <p class="result">Реклама → діалог → CRM → менеджер → контроль → звіт.</p>
-        <a class="btn btn-primary btn-small" href="#contact">Обговорити систему</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="process">
-  <div class="wrap">
-    <span class="eyebrow">Процес</span>
-    <h2>Без сюрпризів</h2>
-    <div class="steps" style="margin-top:32px">
-      <div class="step"><b>01</b><span>Розбір 45 хв і діагноз</span></div>
-      <div class="step"><b>02</b><span>План робіт і комерційна</span></div>
-      <div class="step"><b>03</b><span>CRM та інтеграції</span></div>
-      <div class="step"><b>04</b><span>Автоматизація і дотики</span></div>
-      <div class="step"><b>05</b><span>Маркетинг і автономність</span></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <span class="eyebrow">Команда</span>
-    <h2>Ми не продаємо послуги. Ми будуємо систему</h2>
-    <p class="lead">Впроваджуємо те, що реально працює в операціях. Задача — щоб ви бачили цифри, а не жили в хаосі.</p>
-    <div class="grid g2" style="margin-top:32px">
-      <div class="card person">
-        <div class="avatar">IS</div>
-        <div>
-          <h3>Iryna Shevchenko</h3>
-          <div class="role">CEO · Strategy &amp; SMM Lead</div>
-          <p>Стратегія, контент, ведення соцмереж і реклама в Meta. Формує позиціонування бренду і план дій, щоб соцмережі давали записи й заявки.</p>
+    <span class="eyebrow">Кейси</span>
+    <h2>Результати, які видно в цифрах</h2>
+    <div class="grid g2" style="margin-top:34px">
+      <article class="card case">
+        <img src="assets/img/case-3.webp" alt="Візуальна ідентичність бренду в Instagram" width="884" height="1920" loading="lazy">
+        <div class="body">
+          <h3>Візуальна ідентичність</h3>
+          <p>У Instagram купують очима. Ми розробили візуальну концепцію, яка передає цінності бренду за 3 секунди. Результат — ріст конверсії з відвідувача у підписника, адже профіль виглядає дорого та викликає довіру з першого погляду.</p>
         </div>
-      </div>
-      <div class="card person">
-        <div class="avatar">VS</div>
-        <div>
-          <h3>Volodymyr Shevchenko</h3>
-          <div class="role">CTO · CRM &amp; Automation Lead</div>
-          <p>CRM, чат-боти, інтеграції й автоматизація. Будує системи, де заявки не губляться: від форми чи діалогу до CRM і менеджера.</p>
+      </article>
+      <article class="card case">
+        <img class="portrait" src="assets/img/case-1.webp" alt="Iryna Shevchenko, стратег Fayna Digital" width="1277" height="1920" loading="lazy">
+        <div class="body">
+          <h3>Архітектор стратегій</h3>
+          <p>За красивою картинкою завжди стоїть чіткий розрахунок. Ірина не просто «веде соцмережі» — вона інтегрує їх у бізнес-процеси агенції. Кожен візуал та текст працюють на те, щоб лід потрапив у вашу CRM, а не просто поставив лайк.</p>
         </div>
-      </div>
+      </article>
+      <article class="card case">
+        <img src="assets/img/case-2.webp" alt="Аналітика охоплень та заявок" width="884" height="1920" loading="lazy">
+        <div class="body">
+          <h3>Таргетинг та Лідогенерація</h3>
+          <p>Facebook — це математика, а не магія. Для цього клієнта ми перезібрали аудиторії та запустили ремаркетинг, що «доганяє» теплих лідів. Результат: зниження вартості заявки (CPL) на 30% при збереженні об'ємів продажів. Ми купуємо клієнтів дешевше, ніж конкуренти.</p>
+        </div>
+      </article>
+      <article class="card case">
+        <img src="assets/img/case-4.webp" alt="Органічні охоплення публікацій" width="884" height="1920" loading="lazy">
+        <div class="body">
+          <h3>Органічне охоплення (Reels)</h3>
+          <p>Ми знаємо, як зламати алгоритми. Завдяки сценарній роботі та трендовому монтажу, цей кейс отримав тисячі безкоштовних охоплень. Це «теплий» трафік, який приходить завдяки контенту, а не лише платній рекламі.</p>
+        </div>
+      </article>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#contact">Отримати аудит моїх соцмереж</a>
     </div>
   </div>
 </section>
 
-<section id="faq">
+<section class="band">
   <div class="wrap">
+    <h2>Системний підхід до креативу: SMM, що продає</h2>
+    <p>Кожен пост, Reels і рекламна кампанія працюють на один результат — заявку в CRM, а не просто лайк.</p>
+    <a class="btn btn-gold" href="#contact">Записатися на розбір</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:860px;text-align:center">
+    <h2>Чому бізнес буксує, поки ви працюєте 24/7?</h2>
+    <p class="lead" style="margin:18px auto 26px">Відсутність CRM, ручна обробка лідів та слабкий маркетинг крадуть до 30% вашого прибутку. Ми пропонуємо не просто «сайт», а екосистему: Odoo для контролю + AI для продажів.</p>
+    <a class="btn btn-primary" href="#contact">Хочу аудит</a>
+  </div>
+</section>
+
+<section id="services" style="background:var(--light)">
+  <div class="wrap">
+    <span class="eyebrow">Послуги</span>
+    <h2>Комплексна екосистема, а не «просто реклама»</h2>
+    <div class="grid g3 eco-cards" style="margin-top:34px">
+      <div class="card">
+        <h3>Odoo CRM &amp; Облік</h3>
+        <p>Повний контроль над бізнесом. Ви бачите кожен лід, кожну оплату і реальний дохід (ROI) у режимі реального часу.</p>
+      </div>
+      <div class="card">
+        <h3>AI-Автоматизація</h3>
+        <p>Штучний інтелект кваліфікує клієнтів, відповідає на питання 24/7 та заповнює CRM замість менеджерів.</p>
+      </div>
+      <div class="card">
+        <h3>Системний Маркетинг</h3>
+        <p>Трафік з Meta/Google, який веде не на «пустий» сайт, а в чітку воронку продажів з прорахованим ROI.</p>
+      </div>
+    </div>
+    <div class="flow-shot">
+      <img src="assets/img/flow.webp" alt="Схема автоматизації: тригери, повідомлення, фільтри та дії" width="1500" height="818" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h3 style="font-size:clamp(24px,2.8vw,34px);max-width:26ch">Під капотом вашого бізнесу — технології рівня Enterprise</h3>
+    <p class="lead" style="margin-top:16px">Ми не експериментуємо. Ми будуємо вашу систему на перевірених світових стандартах.</p>
+    <p style="max-width:60ch;color:var(--muted)">Вам не потрібно в цьому розбиратися. Ми налаштовуємо це «під ключ», ви бачите тільки просту панель управління.</p>
+    <div class="stack">
+      <img src="assets/img/stack-1.webp" width="900" height="1205" alt="Трафік, медіа та AI-креатив" loading="lazy">
+      <img src="assets/img/stack-2.webp" width="900" height="1205" alt="Інструменти аналітики та CRM" loading="lazy">
+      <img src="assets/img/stack-3.webp" width="900" height="1205" alt="Автоматизація та інтеграції" loading="lazy">
+      <img src="assets/img/stack-4.webp" width="900" height="1205" alt="Платформа та інфраструктура" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--light)">
+  <div class="wrap" style="max-width:900px">
     <span class="eyebrow">FAQ</span>
-    <h2>Часті питання</h2>
+    <h2>Часті запитання</h2>
     <div style="margin-top:22px">
       <details>
-        <summary>Скільки триває впровадження?</summary>
-        <p>CRM — від 7 до 14 днів. Повна система з рекламою й автоматизацією — від 4 до 8 тижнів, залежно від обсягу.</p>
+        <summary>Чим ваша екосистема відрізняється від звичайної реклами?</summary>
+        <p>Це не магія, це правильний стек технологій. Ми об'єднали потужність Odoo CRM для сегментації бази та гнучкість SendPulse для мультиканальних розсилок. Розумна сегментація: клієнт отримує лист тільки тоді, коли він готовий купити (тригер в CRM). Чат-боти + Email: якщо клієнт не читає пошту, бот «стукає» у месенджер. Автоматизація: жодного ручного відправлення. Система працює 24/7.</p>
       </details>
       <details>
-        <summary>Чи можна без Odoo?</summary>
-        <p>Так. Працюємо з тим, що у вас уже є. Але Odoo дає найбільше, коли потрібні CRM, сайт, оплати й документи в одному контурі.</p>
+        <summary>Чи безпечно зберігати дані клієнтів?</summary>
+        <p>Ми налаштовуємо Odoo на захищених серверах. Ваша база контактів належить тільки вам, вона сегментована і захищена згідно з GDPR. Жодних Excel-таблиць, які може вкрасти менеджер.</p>
       </details>
       <details>
-        <summary>Скільки це коштує?</summary>
-        <p>Вартість залежить від обсягу. Після розбору фіксуємо її в договорі, без прихованих доплат.</p>
+        <summary>Як швидко це окупиться?</summary>
+        <p>Завдяки автоматизації ви перестаєте втрачати «забутих» клієнтів вже з першого місяця. LTV (пожиттєва цінність клієнта) зростає на 20–30% без додаткових витрат на рекламу.</p>
       </details>
       <details>
-        <summary>Чи безпечні наші дані?</summary>
-        <p>Доступи за ролями, резервні копії, NDA. Доступ до ваших систем має лише команда проєкту.</p>
+        <summary>Чи складно моїм менеджерам опанувати систему?</summary>
+        <p>Ні. Ми налаштовуємо інтерфейс так, щоб зайві кнопки були приховані. Плюс проводимо навчання персоналу та записуємо відео-інструкції, які залишаються у вас назавжди.</p>
       </details>
       <details>
-        <summary>Що потрібно від нас?</summary>
-        <p>Доступ до акаунтів і одна людина з боку бізнесу, яка приймає рішення. Решту беремо на себе.</p>
-      </details>
-      <details>
-        <summary>Чи працюєте з рекламою?</summary>
-        <p>Так, Meta Ads: структура кампаній, креативи, тести й оптимізація. Рекламний бюджет клієнта оплачується окремо.</p>
+        <summary>Чи треба платити за сервіси окремо?</summary>
+        <p>Ми підбираємо оптимальні тарифи. Базова версія Odoo може бути безкоштовною, а SendPulse має гнучку оплату за кількість підписників. Ви платите напряму сервісам, без наших націнок.</p>
       </details>
     </div>
   </div>
 </section>
 
-<section id="contact">
+<section id="pricing">
   <div class="wrap">
-    <div class="final">
-      <div>
-        <span class="eyebrow">Розбір</span>
-        <h2>Запишіться на розбір: знайдемо 3 точки росту за 45 хв</h2>
-        <p>Розкладемо воронку, знайдемо швидкі правки й складемо план. Без презентацій і продажів на пів години.</p>
-        <p><a href="mailto:hello@fayna.agency">hello@fayna.agency</a><br>
-        <a href="tel:+48459568854">+48 459 568 854</a></p>
+    <span class="eyebrow">Формати роботи</span>
+    <h2>Як ми можемо допомогти вашому бізнесу вже сьогодні</h2>
+    <p class="lead" style="margin-top:16px">Ми не пропонуємо «все і одразу». Оберіть рішення, яке потрібне вам саме зараз: від пошуку помилок у продажах до повного налаштування реклами та автоматизації.</p>
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card price">
+        <div class="kicker">Для старту</div>
+        <h3>Аудит та план дій</h3>
+        <p>Ідеально для старту. Ми перевіримо, як працює ваш маркетинг зараз, і знайдемо, де ви втрачаєте гроші. Ви отримаєте чіткий покроковий план: що виправити, щоб отримувати більше клієнтів без зайвих витрат.</p>
+        <a class="btn btn-outline btn-small" href="#contact">Замовити перевірку</a>
       </div>
-      <form action="https://formsubmit.co/hello@fayna.agency" method="POST">
-        <div>
-          <label for="name">Імʼя</label>
-          <input id="name" name="name" required autocomplete="name">
-        </div>
-        <div>
-          <label for="phone">Телефон або Telegram</label>
-          <input id="phone" name="phone" required autocomplete="tel">
-        </div>
-        <div>
-          <label for="company">Компанія</label>
-          <input id="company" name="company" autocomplete="organization">
-        </div>
-        <div>
-          <label for="message">Що зараз болить</label>
-          <textarea id="message" name="message"></textarea>
-        </div>
-        <input type="hidden" name="_subject" value="Заявка з fayna.agency">
-        <input type="hidden" name="_captcha" value="false">
-        <button class="btn btn-primary" type="submit">Надіслати</button>
-        <p class="form-note">Надсилаючи форму, ви погоджуєтесь на обробку даних для звʼязку щодо вашого запиту.</p>
-      </form>
+      <div class="card price">
+        <div class="kicker">Під ключ</div>
+        <h3>Система та порядок</h3>
+        <p>Повний порядок у бізнесі «під ключ». Ми налаштуємо єдину систему, де зберігаються всі контакти клієнтів та записи дзвінків. Підключимо розумного помічника (AI), який відповідатиме на повідомлення миттєво. Ваша компанія працюватиме чітко, навіть коли ви відпочиваєте.</p>
+        <a class="btn btn-outline btn-small" href="#contact">Хочу порядок у бізнесі</a>
+      </div>
+      <div class="card price">
+        <div class="kicker">Зростання</div>
+        <h3>Партнер з росту продажів</h3>
+        <p>Ми беремо на себе залучення клієнтів. Запускаємо ефективну рекламу в соцмережах та Google, створюємо контент і бережемо ваш рекламний бюджет. Ви бачите реальний прибуток, а не просто «кліки».</p>
+        <p class="offer">Спеціальна пропозиція: -50% на послуги у перший місяць.</p>
+        <a class="btn btn-primary btn-small" href="#contact">Обговорити умови</a>
+      </div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="portal">
+      <div>
+        <h2>Особистий кабінет клієнта Fayna Digital</h2>
+        <p>Дивіться в реальному часі, як ми працюємо над вашим проєктом в Odoo.</p>
+      </div>
+      <a class="btn btn-gold" href="mailto:hallo@fayna.agency?subject=Доступ%20до%20кабінету%20клієнта">Увійти в систему</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band" style="padding:64px 0">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Запишіться на розбір:<br>знайдемо 3 точки росту за 45 хв</h2>
+      <p>Розкладемо воронку, знайдемо швидкі правки й складемо план. Без презентацій і продажів на пів години.</p>
+      <p><a href="mailto:hallo@fayna.agency" style="color:var(--gold)">hallo@fayna.agency</a><br>
+      <a href="tel:+48459568854" style="color:var(--gold)">+48 459 568 854</a></p>
+    </div>
+    <form action="https://formsubmit.co/hallo@fayna.agency" method="POST">
+      <div>
+        <label for="name">Імʼя</label>
+        <input id="name" name="name" required autocomplete="name">
+      </div>
+      <div>
+        <label for="phone">Телефон або Telegram</label>
+        <input id="phone" name="phone" required autocomplete="tel">
+      </div>
+      <div>
+        <label for="company">Компанія</label>
+        <input id="company" name="company" autocomplete="organization">
+      </div>
+      <div>
+        <label for="message">Що зараз болить</label>
+        <textarea id="message" name="message"></textarea>
+      </div>
+      <input type="hidden" name="_subject" value="Заявка з fayna.agency">
+      <input type="hidden" name="_captcha" value="false">
+      <button class="btn btn-gold" type="submit">Надіслати</button>
+      <p class="form-note" style="color:#b9d0c1">Надсилаючи форму, ви погоджуєтесь на обробку даних для звʼязку щодо вашого запиту.</p>
+    </form>
   </div>
 </section>
 
@@ -539,12 +415,20 @@ footer{padding:46px 0 60px;color:var(--muted);font-size:14px}
 
 <footer>
   <div class="wrap foot">
-    <div><strong>fayna.</strong> · Business OS: CRM, автоматизація, реклама</div>
     <div>
-      <a href="mailto:hello@fayna.agency">hello@fayna.agency</a> ·
-      <a href="tel:+48459568854">+48 459 568 854</a>
+      <div class="brand">FAYNA DIGITAL</div>
+      <div class="muted">Системний маркетинг, Odoo CRM та AI-автоматизація для бізнесу.</div>
     </div>
-    <div>© 2026 Fayna Digital</div>
+    <div class="muted">
+      FAYNA DIGITAL Sp. z o.o.<br>
+      KRS 0001211419 · NIP 6222868819 · REGON 543493338<br>
+      ul. Kaliska 45, 63-400 Ostrów Wielkopolski
+    </div>
+    <div class="muted">
+      <a href="mailto:hallo@fayna.agency">hallo@fayna.agency</a><br>
+      <a href="tel:+48459568854">+48 459 568 854</a><br>
+      © 2026 Fayna Digital
+    </div>
   </div>
 </footer>
 

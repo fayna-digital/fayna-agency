@@ -2,6 +2,8 @@
 
 Статичний односторінковий сайт агенції Fayna Digital. Хостинг — GitHub Pages, домен — `fayna.agency`.
 
+Тексти, фото та структура взяті з оригінального сайту (експорт Odoo SaaS: `fayna-odoo-migration/data/website.page.json`, вкладення `data/attachments`). Фірмовий стиль — `DevJournal/projects/fayna-digital/BRAND.md`: forest `#285642`, gold `#F7CB74`, green `#629A7C`, light `#F0F6F2`.
+
 ## Локальний перегляд
 
 ```bash
@@ -32,10 +34,10 @@ python3 -m http.server 8765
 
 ## Форма
 
-Форма надсилає заявки через FormSubmit на `hello@fayna.agency`. Перший лист потрібно підтвердити в скриньці, інакше FormSubmit не почне доставку.
+Форма надсилає заявки через FormSubmit на `hallo@fayna.agency`. Перший лист потрібно підтвердити в скриньці, інакше FormSubmit не почне доставку.
 
 ## Що перевірити перед перемиканням DNS
 
-- скринька `hello@fayna.agency` існує й приймає пошту;
+- скринька `hallo@fayna.agency` існує й приймає пошту;
 - телефон `+48 459 568 854` актуальний для агенції;
 - FormSubmit підтверджено.
