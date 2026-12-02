@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fayna Digital — CRM, автоматизація і реклама для бізнесу</title>
+<meta name="description" content="Впроваджуємо Odoo CRM, чат-боти й автоматизацію, ведемо рекламу. Заявки не губляться, менеджери працюють за правилами, ви бачите цифри.">
+<meta property="og:title" content="Fayna Digital — Business OS для вашого бізнесу">
+<meta property="og:description" content="CRM, автоматизація і реклама як одна система: від заявки до оплати й аналітики.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fayna.agency/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312181f'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial' font-size='38' font-weight='700' fill='%23f6f3ee' text-anchor='middle'%3Ef%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f6f3ee;
+  --card:#fffdfa;
+  --ink:#12181f;
+  --muted:#5b6572;
+  --line:#ded7c9;
+  --accent:#c9502a;
+  --accent-dark:#a63f20;
+  --green:#1c5f4f;
+  --radius:16px;
+  --max:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:99}
+.skip:focus{left:12px;top:12px}
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,243,238,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:14px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{text-decoration:none;font-size:15px;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;padding:13px 22px;border-radius:999px;
+  font-weight:600;font-size:16px;text-decoration:none;
+  border:1px solid transparent;cursor:pointer;
+  transition:transform .15s ease, background .15s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-small{padding:9px 16px;font-size:14px}
+section{padding:74px 0}
+section[id]{scroll-margin-top:80px}
+.eyebrow{
+  display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin-bottom:14px;
+}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5.4vw,62px);font-weight:800}
+h2{font-size:clamp(27px,3.6vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 16px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:44ch}
+.hero{padding:64px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+.hero ul{list-style:none;padding:0;margin:26px 0}
+.hero li{position:relative;padding-left:30px;margin-bottom:10px}
+.hero li::before{
+  content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;
+  border-radius:50%;background:var(--green);
+}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.micro{font-size:14px;color:var(--muted);margin-top:12px;max-width:36ch}
+.flow-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;box-shadow:0 20px 45px -32px rgba(18,24,31,.45);
+}
+.flow-card .title{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.flow{display:flex;flex-direction:column;gap:0}
+.flow-step{
+  display:flex;align-items:center;gap:12px;padding:11px 0;
+  border-bottom:1px dashed var(--line);font-weight:600;font-size:15px;
+}
+.flow-step:last-child{border-bottom:0}
+.flow-step b{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;
+  font-size:12px;flex:0 0 26px;
+}
+.geo{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:16px 0;color:var(--muted);font-size:15px;
+}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;
+}
+.card p:last-child{margin-bottom:0}
+.card .num{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.1em}
+.card .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.pain{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line)}
+.pain:last-child{border-bottom:0}
+.pain .mark{color:var(--accent);font-weight:800;font-size:20px;line-height:1.2}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.chip{
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:9px 16px;font-weight:600;font-size:15px;
+}
+.list-check{list-style:none;padding:0;margin:22px 0 0}
+.list-check li{position:relative;padding-left:32px;margin-bottom:14px}
+.list-check li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:800;
+}
+.pkg{display:flex;flex-direction:column;height:100%}
+.pkg h3{margin-bottom:6px}
+.pkg .for{font-size:14px;color:var(--muted);margin-bottom:14px}
+.pkg ul{list-style:none;padding:0;margin:0 0 20px;flex:1}
+.pkg li{padding-left:22px;position:relative;margin-bottom:8px;font-size:15px}
+.pkg li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+.pkg .result{font-size:14px;color:var(--green);font-weight:600;margin-bottom:18px}
+.pkg-featured{border:2px solid var(--accent);grid-column:span 2}
+.pkg-featured .kicker{color:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step b{display:block;font-size:13px;color:var(--accent);letter-spacing:.1em;margin-bottom:8px}
+.step span{font-size:15px;font-weight:600}
+.person{display:flex;gap:16px;align-items:flex-start}
+.avatar{
+  width:56px;height:56px;border-radius:50%;flex:0 0 56px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-weight:700;font-size:18px;
+}
+.person .role{font-size:14px;color:var(--accent);font-weight:600;margin-bottom:6px}
+.person p{font-size:15px;color:var(--muted);margin:0}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details summary{
+  cursor:pointer;font-weight:600;font-size:17px;list-style:none;
+  display:flex;justify-content:space-between;gap:16px;align-items:center;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 0;color:var(--muted)}
+.final{
+  background:var(--ink);color:#f6f3ee;border-radius:24px;padding:44px;
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;
+}
+.final h2{color:#fff}
+.final p{color:#c8c3ba}
+.final .eyebrow{color:#e08a6a}
+form{display:grid;gap:14px}
+label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+input,textarea{
+  width:100%;padding:13px 14px;border-radius:10px;border:1px solid #3a434d;
+  background:#1b222a;color:#fff;font:inherit;font-size:15px;
+}
+input:focus,textarea:focus{outline:2px solid #e08a6a;outline-offset:1px}
+textarea{min-height:92px;resize:vertical}
+form .btn{width:100%;margin-top:4px}
+.form-note{font-size:12.5px;color:#9aa1aa;margin:0}
+footer{padding:46px 0 60px;color:var(--muted);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--ink)}
+@media (max-width:900px){
+  .hero-grid,.split,.final{grid-template-columns:1fr}
+  .g3{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .pkg-featured{grid-column:span 2}
+}
+@media (max-width:640px){
+  section{padding:56px 0}
+  .nav-links{display:none}
+  .g3,.g2,.steps{grid-template-columns:1fr}
+  .pkg-featured{grid-column:span 1}
+  .final{padding:28px;border-radius:18px}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contact">До форми</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">fayna<span>.</span></a>
+    <nav class="nav-links" aria-label="Головна навігація">
+      <a href="#solutions">Рішення</a>
+      <a href="#packages">Пакети</a>
+      <a href="#process">Процес</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="#contact">Записатись</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Fayna Digital · Business OS</span>
+      <h1>Збільшуємо продажі, а не ваш робочий час</h1>
+      <p class="lead">Впроваджуємо систему на базі Odoo CRM, автоматизацій і реклами. Заявки не губляться, менеджери працюють за правилами, ви бачите цифри.</p>
+      <ul>
+        <li>Єдиний облік звернень, клієнтів і оплат</li>
+        <li>Автоматичні задачі й нагадування менеджерам</li>
+        <li>Наскрізна аналітика: видно, що приносить гроші</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Записатись на розбір 45 хв</a>
+        <a class="btn btn-ghost" href="#packages">Подивитись пакети</a>
+      </div>
+      <p class="micro">На розборі отримаєте план дій, пріоритети й оцінку, що дасть найбільший ефект.</p>
+    </div>
+    <aside class="flow-card" aria-label="Схема системи">
+      <div class="title">Один потік замість хаосу</div>
+      <div class="flow">
+        <div class="flow-step"><b>1</b>Трафік</div>
+        <div class="flow-step"><b>2</b>Лід</div>
+        <div class="flow-step"><b>3</b>CRM</div>
+        <div class="flow-step"><b>4</b>Авто-дотик</div>
+        <div class="flow-step"><b>5</b>Продаж</div>
+        <div class="flow-step"><b>6</b>Аналітика</div>
+        <div class="flow-step"><b>7</b>Повторні продажі</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div class="geo">
+  <div class="wrap">Працюємо з бізнесами в Україні та Європі. Онлайн, без привʼязки до міста.</div>
+</div>
+
+<section id="solutions">
+  <div class="wrap">
+    <span class="eyebrow">Кому підходить</span>
+    <h2>Три ситуації, у яких ми даємо найбільший ефект</h2>
+    <div class="grid g3" style="margin-top:32px">
+      <div class="card">
+        <div class="kicker">Сервісні бізнеси</div>
+        <h3>Заявок багато, порядку немає</h3>
+        <p>Люди пишуть в Instagram, Telegram і на дзвінки. Обробка «як вийшло», частина звернень просто зникає.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">E-commerce</div>
+        <h3>Потрібні повторні продажі</h3>
+        <p>Клієнти є, але без сегментації й дотиків купують один раз. Окупність реклами не видно.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">B2B</div>
+        <h3>Довгі угоди без контролю</h3>
+        <p>Потрібні етапи, відповідальні й прогноз продажів, а не таблиця, яку ніхто не оновлює.</p>
+      </div>
+    </div>
+    <p class="micro" style="max-width:60ch">Якщо ваш бізнес не в цих трьох — на розборі скажемо прямо, чи є сенс, і що буде найкращим стартом.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Де втрачаються гроші</span>
+      <h2>Бізнес втрачає прибуток не на рекламі</h2>
+      <p class="lead">Він втрачає його між рекламою і оплатою. Саме там ми наводимо порядок.</p>
+    </div>
+    <div>
+      <div class="pain"><span class="mark">01</span><div><strong>Люди розкидані по месенджерах.</strong> Немає єдиного обліку, статусів і відповідальних.</div></div>
+      <div class="pain"><span class="mark">02</span><div><strong>Менеджери відповідають коли згадають.</strong> Немає SLA, задач і контролю.</div></div>
+      <div class="pain"><span class="mark">03</span><div><strong>Реклама дає заявки, але не продажі.</strong> Немає дотику, прогріву й повторних продажів.</div></div>
+      <div class="pain"><span class="mark">04</span><div><strong>Немає наскрізної аналітики.</strong> Масштабуватись страшно, бо окупність «на око».</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Рішення</span>
+    <h2>Система, де маркетинг і продажі працюють як один механізм</h2>
+    <p class="lead">Ми збираємо Business OS на базі CRM та автоматизацій, щоб заявки перетворювались в оплати, а ви бачили цифри.</p>
+    <div class="chips">
+      <span class="chip">Трафік</span>
+      <span class="chip">Лід</span>
+      <span class="chip">CRM</span>
+      <span class="chip">Авто-дотик</span>
+      <span class="chip">Продаж</span>
+      <span class="chip">Аналітика</span>
+      <span class="chip">Повторні продажі</span>
+    </div>
+    <p>Це не «просто реклама» і не «просто CRM». Це процес, який зʼєднує залучення клієнта, продаж і контроль результату.</p>
+    <ul class="list-check">
+      <li>Усі звернення в одному місці: статуси, етапи, відповідальні</li>
+      <li>Автоматичні задачі та нагадування, щоб не губити оплати</li>
+      <li>Авто-дотики в месенджерах, email і SMS, де це доречно</li>
+      <li>Дашборд: люди → угоди → оплати → окупність</li>
+      <li>Прозора робота команди: регламенти й навчання</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Практика</span>
+    <h2>Системи, які ми вже побудували</h2>
+    <div class="grid g3" style="margin-top:32px">
+      <div class="card">
+        <div class="kicker">Туризм</div>
+        <h3>CampScout</h3>
+        <p>Odoo CRM, сайт, онлайн-бронювання, оплати й документи в одному контурі. Заявка проходить шлях від форми до менеджера без ручного перенесення.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">B2B-платформа</div>
+        <h3>Bookcamp</h3>
+        <p>Кабінети організаторів, табори, зміни й бронювання з ролями доступу. Окремий контур для партнерів і комісій.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">AI та автоматизація</div>
+        <h3>Внутрішні агенти</h3>
+        <p>Автоматичний розбір пошти, контроль звернень і звіти. Менше ручної роботи, швидша реакція на клієнта.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packages">
+  <div class="wrap">
+    <span class="eyebrow">Пакети</span>
+    <h2>Оберіть формат старту</h2>
+    <p class="lead">Вартість залежить від обсягу. Фіксуємо її після розбору, у договорі.</p>
+    <div class="grid g2" style="margin-top:32px">
+
+      <div class="card pkg">
+        <div class="kicker">Пакет 1</div>
+        <h3>SMM Basic</h3>
+        <p class="for">Для бізнесу, якому потрібні регулярність і нормальний вигляд профілю.</p>
+        <ul>
+          <li>Аудит сторінки й план на 30 днів</li>
+          <li>Контент-стратегія: рубрики, тон, теми</li>
+          <li>Контент-план і публікації</li>
+          <li>Шаблони оформлення</li>
+          <li>Модерація коментарів і повідомлень</li>
+        </ul>
+        <p class="result">Профіль виглядає професійно, контент системний.</p>
+        <a class="btn btn-ghost btn-small" href="#contact">Обговорити</a>
+      </div>
+
+      <div class="card pkg">
+        <div class="kicker">Пакет 2</div>
+        <h3>SMM + Meta Ads</h3>
+        <p class="for">Для бізнесу, якому потрібні заявки з реклами.</p>
+        <ul>
+          <li>Все з SMM Basic</li>
+          <li>Підготовка оферу й креативів</li>
+          <li>Запуск і ведення кампаній FB та IG</li>
+          <li>Базова аналітика: UTM і конверсії</li>
+          <li>Звіт: CPL, CTR, витрати, висновки</li>
+        </ul>
+        <p class="result">Стабільний потік звернень і зрозуміла статистика.</p>
+        <a class="btn btn-ghost btn-small" href="#contact">Обговорити</a>
+      </div>
+
+      <div class="card pkg">
+        <div class="kicker">Пакет 3</div>
+        <h3>Chatbot Starter</h3>
+        <p class="for">Для тих, хто тоне в повідомленнях і хоче автоматичний запис.</p>
+        <ul>
+          <li>Сценарій: FAQ, збір контактів, кваліфікація</li>
+          <li>Меню, гілки, теги, сегментація</li>
+          <li>Передача ліда в CRM або таблицю</li>
+          <li>Тестування й запуск</li>
+          <li>Інструкція для команди</li>
+        </ul>
+        <p class="result">Бот відповідає і збирає заявки 24/7.</p>
+        <a class="btn btn-ghost btn-small" href="#contact">Обговорити</a>
+      </div>
+
+      <div class="card pkg">
+        <div class="kicker">Пакет 4</div>
+        <h3>CRM Setup</h3>
+        <p class="for">Для бізнесу, де заявки є, а контролю немає.</p>
+        <ul>
+          <li>Аудит процесу продажів і схема воронки</li>
+          <li>Налаштування етапів, полів, задач, прав</li>
+          <li>Підключення джерел лідів</li>
+          <li>Імпорт контактів</li>
+          <li>Звіти, інструкція й навчання</li>
+        </ul>
+        <p class="result">Кожна заявка має статус і відповідального. 7–14 днів.</p>
+        <a class="btn btn-ghost btn-small" href="#contact">Обговорити</a>
+      </div>
+
+      <div class="card pkg pkg-featured">
+        <div class="kicker">Рекомендований</div>
+        <h3>Sales System Bundle</h3>
+        <p class="for">Для тих, кому потрібен керований потік заявок, а не просто охоплення.</p>
+        <ul>
+          <li>SMM + Meta Ads</li>
+          <li>Chatbot Starter з кваліфікацією</li>
+          <li>Інтеграція з CRM або таблицею</li>
+          <li>Автоматизація дотиків</li>
+          <li>Дашборд і звітність</li>
+        </ul>
+        <p class="result">Реклама → діалог → CRM → менеджер → контроль → звіт.</p>
+        <a class="btn btn-primary btn-small" href="#contact">Обговорити систему</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <span class="eyebrow">Процес</span>
+    <h2>Без сюрпризів</h2>
+    <div class="steps" style="margin-top:32px">
+      <div class="step"><b>01</b><span>Розбір 45 хв і діагноз</span></div>
+      <div class="step"><b>02</b><span>План робіт і комерційна</span></div>
+      <div class="step"><b>03</b><span>CRM та інтеграції</span></div>
+      <div class="step"><b>04</b><span>Автоматизація і дотики</span></div>
+      <div class="step"><b>05</b><span>Маркетинг і автономність</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Команда</span>
+    <h2>Ми не продаємо послуги. Ми будуємо систему</h2>
+    <p class="lead">Впроваджуємо те, що реально працює в операціях. Задача — щоб ви бачили цифри, а не жили в хаосі.</p>
+    <div class="grid g2" style="margin-top:32px">
+      <div class="card person">
+        <div class="avatar">IS</div>
+        <div>
+          <h3>Iryna Shevchenko</h3>
+          <div class="role">CEO · Strategy &amp; SMM Lead</div>
+          <p>Стратегія, контент, ведення соцмереж і реклама в Meta. Формує позиціонування бренду і план дій, щоб соцмережі давали записи й заявки.</p>
+        </div>
+      </div>
+      <div class="card person">
+        <div class="avatar">VS</div>
+        <div>
+          <h3>Volodymyr Shevchenko</h3>
+          <div class="role">CTO · CRM &amp; Automation Lead</div>
+          <p>CRM, чат-боти, інтеграції й автоматизація. Будує системи, де заявки не губляться: від форми чи діалогу до CRM і менеджера.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2>Часті питання</h2>
+    <div style="margin-top:22px">
+      <details>
+        <summary>Скільки триває впровадження?</summary>
+        <p>CRM — від 7 до 14 днів. Повна система з рекламою й автоматизацією — від 4 до 8 тижнів, залежно від обсягу.</p>
+      </details>
+      <details>
+        <summary>Чи можна без Odoo?</summary>
+        <p>Так. Працюємо з тим, що у вас уже є. Але Odoo дає найбільше, коли потрібні CRM, сайт, оплати й документи в одному контурі.</p>
+      </details>
+      <details>
+        <summary>Скільки це коштує?</summary>
+        <p>Вартість залежить від обсягу. Після розбору фіксуємо її в договорі, без прихованих доплат.</p>
+      </details>
+      <details>
+        <summary>Чи безпечні наші дані?</summary>
+        <p>Доступи за ролями, резервні копії, NDA. Доступ до ваших систем має лише команда проєкту.</p>
+      </details>
+      <details>
+        <summary>Що потрібно від нас?</summary>
+        <p>Доступ до акаунтів і одна людина з боку бізнесу, яка приймає рішення. Решту беремо на себе.</p>
+      </details>
+      <details>
+        <summary>Чи працюєте з рекламою?</summary>
+        <p>Так, Meta Ads: структура кампаній, креативи, тести й оптимізація. Рекламний бюджет клієнта оплачується окремо.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="final">
+      <div>
+        <span class="eyebrow">Розбір</span>
+        <h2>Запишіться на розбір: знайдемо 3 точки росту за 45 хв</h2>
+        <p>Розкладемо воронку, знайдемо швидкі правки й складемо план. Без презентацій і продажів на пів години.</p>
+        <p><a href="mailto:hello@fayna.agency">hello@fayna.agency</a><br>
+        <a href="tel:+48459568854">+48 459 568 854</a></p>
+      </div>
+      <form action="https://formsubmit.co/hello@fayna.agency" method="POST">
+        <div>
+          <label for="name">Імʼя</label>
+          <input id="name" name="name" required autocomplete="name">
+        </div>
+        <div>
+          <label for="phone">Телефон або Telegram</label>
+          <input id="phone" name="phone" required autocomplete="tel">
+        </div>
+        <div>
+          <label for="company">Компанія</label>
+          <input id="company" name="company" autocomplete="organization">
+        </div>
+        <div>
+          <label for="message">Що зараз болить</label>
+          <textarea id="message" name="message"></textarea>
+        </div>
+        <input type="hidden" name="_subject" value="Заявка з fayna.agency">
+        <input type="hidden" name="_captcha" value="false">
+        <button class="btn btn-primary" type="submit">Надіслати</button>
+        <p class="form-note">Надсилаючи форму, ви погоджуєтесь на обробку даних для звʼязку щодо вашого запиту.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>fayna.</strong> · Business OS: CRM, автоматизація, реклама</div>
+    <div>
+      <a href="mailto:hello@fayna.agency">hello@fayna.agency</a> ·
+      <a href="tel:+48459568854">+48 459 568 854</a>
+    </div>
+    <div>© 2026 Fayna Digital</div>
+  </div>
+</footer>
+
+</body>
+</html>
