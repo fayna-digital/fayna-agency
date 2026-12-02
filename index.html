@@ -10,6 +10,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fayna.agency/">
 <meta property="og:image" content="https://fayna.agency/assets/img/founders.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/img/logo.png">
 <style>
 :root{
@@ -30,7 +33,7 @@
 html{scroll-behavior:smooth}
 body{
   margin:0;background:var(--white);color:var(--ink);
-  font-family:Arial,Helvetica,"Segoe UI",sans-serif;
+  font-family:"Montserrat",Arial,Helvetica,sans-serif;
   font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
 }
 a{color:inherit}
@@ -38,7 +41,8 @@ img{max-width:100%;display:block}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 .skip{position:absolute;left:-9999px;top:0;background:var(--forest);color:#fff;padding:10px 16px;z-index:99}
 .skip:focus{left:12px;top:12px}
-.topbar{background:var(--forest);color:var(--gold);font-size:13px;letter-spacing:.04em;padding:9px 0;text-align:center}
+.topbar{background:var(--forest);color:var(--gold);font-size:13px;letter-spacing:.04em;padding:9px 0;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.topbar i{font-style:normal;opacity:.45}
 header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:12px}
 .logo{display:flex;align-items:center;text-decoration:none}
@@ -63,8 +67,8 @@ section{padding:78px 0}
 section[id]{scroll-margin-top:84px}
 .eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:14px}
 h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em;color:var(--forest-dark)}
-h1{font-size:clamp(34px,5vw,60px);font-weight:800}
-h2{font-size:clamp(27px,3.4vw,42px);font-weight:800}
+h1{font-size:clamp(34px,5vw,60px);font-weight:700}
+h2{font-size:clamp(27px,3.4vw,42px);font-weight:700}
 h3{font-size:22px;font-weight:700}
 p{margin:0 0 16px}
 .lead{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:46ch}
@@ -90,12 +94,20 @@ p{margin:0 0 16px}
 .card p:last-child{margin-bottom:0}
 .story{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
 .story-img{width:100%;height:520px;object-fit:cover;border-radius:20px}
-.case{overflow:hidden;padding:0}
-.case img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top center}
-.case img.portrait{object-position:center 25%}
-.case .body{padding:24px}
-.case h3{margin-bottom:8px;font-size:20px}
-.case p{font-size:15.5px;color:var(--muted);margin:0}
+.case-list{display:grid;gap:0}
+.case-row{display:grid;grid-template-columns:260px 1fr;grid-template-areas:"media body";gap:36px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
+.case-row:first-child{padding-top:0}
+.case-row:last-child{border-bottom:0;padding-bottom:0}
+.case-media{grid-area:media;background:#fff;border:1px solid var(--line);border-radius:24px;padding:8px;box-shadow:0 18px 40px -28px rgba(40,86,66,.55)}
+.case-media img{width:100%;height:auto;border-radius:16px;display:block}
+.case-body{grid-area:body}
+.case-body h3{margin-bottom:10px;font-size:21px}
+.case-body p{font-size:15.5px;color:var(--muted);margin:0;max-width:60ch}
+@media (max-width:760px){
+  .case-row{grid-template-columns:1fr;grid-template-areas:"media" "body";gap:18px;justify-items:start}
+  .case-row:nth-child(even){grid-template-areas:"media" "body"}
+  .case-media{max-width:240px}
+}
 .band{background:var(--forest);color:#fff;text-align:center}
 .band h2{color:#fff;max-width:22ch;margin:0 auto 18px}
 .band p{color:#d9e7de;max-width:60ch;margin:0 auto 26px}
@@ -161,13 +173,19 @@ footer .muted{color:#9db8a7;font-size:13px;line-height:1.7}
   .foot{grid-template-columns:1fr}
   .hero-photo img{max-height:none}
   .logo img{height:38px}
+  .topbar{font-size:11.5px;gap:4px 8px}
+  .topbar i{display:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#contact">До форми</a>
 
-<div class="topbar">🇵🇱 ПОЛЬСЬКА АГЕНЦІЯ &nbsp;|&nbsp; 🇺🇦 УКРАЇНСЬКА КОМАНДА &nbsp;|&nbsp; 🇪🇺 ПРАЦЮЄМО З ЄС</div>
+<div class="topbar">
+    <span>🇵🇱 ПОЛЬСЬКА АГЕНЦІЯ</span><i>|</i>
+    <span>🇺🇦 УКРАЇНСЬКА КОМАНДА</span><i>|</i>
+    <span>🇪🇺 ПРАЦЮЄМО З ЄС</span>
+  </div>
 
 <header>
   <div class="wrap nav">
@@ -230,31 +248,31 @@ footer .muted{color:#9db8a7;font-size:13px;line-height:1.7}
   <div class="wrap">
     <span class="eyebrow">Кейси</span>
     <h2>Кейси з нашої практики</h2>
-    <div class="grid g2" style="margin-top:34px">
-      <article class="card case">
-        <img src="assets/img/case-3.webp" alt="Візуальна ідентичність бренду в Instagram" width="884" height="1920" loading="lazy">
-        <div class="body">
+    <div class="case-list" style="margin-top:34px">
+      <article class="case-row">
+        <div class="case-media"><img src="assets/img/case-3.webp" alt="Профіль бренду в Instagram: візуальна ідентичність" width="884" height="1790" loading="lazy"></div>
+        <div class="case-body">
           <h3>Візуальна ідентичність</h3>
           <p>У Instagram купують очима. Ми розробили візуальну концепцію, яка передає цінності бренду за 3 секунди. Результат — ріст конверсії з відвідувача у підписника, адже профіль виглядає дорого та викликає довіру з першого погляду.</p>
         </div>
       </article>
-      <article class="card case">
-        <img class="portrait" src="assets/img/case-1.webp" alt="Iryna Shevchenko, стратег Fayna Digital" width="1277" height="1920" loading="lazy">
-        <div class="body">
+      <article class="case-row">
+        <div class="case-media"><img src="assets/img/case-1.webp" alt="Iryna Shevchenko, стратег Fayna Digital" width="1277" height="1920" loading="lazy"></div>
+        <div class="case-body">
           <h3>Архітектор стратегій</h3>
           <p>За красивою картинкою завжди стоїть чіткий розрахунок. Ірина не просто «веде соцмережі» — вона інтегрує їх у бізнес-процеси агенції. Кожен візуал та текст працюють на те, щоб лід потрапив у вашу CRM, а не просто поставив лайк.</p>
         </div>
       </article>
-      <article class="card case">
-        <img src="assets/img/case-2.webp" alt="Аналітика охоплень та заявок" width="884" height="1920" loading="lazy">
-        <div class="body">
+      <article class="case-row">
+        <div class="case-media"><img src="assets/img/case-2.webp" alt="Аналітика охоплень: зростання на 219%" width="884" height="1790" loading="lazy"></div>
+        <div class="case-body">
           <h3>Таргетинг та Лідогенерація</h3>
           <p>Facebook — це математика, а не магія. Для цього клієнта ми перезібрали аудиторії та запустили ремаркетинг, що «доганяє» теплих лідів. Результат: зниження вартості заявки (CPL) на 30% при збереженні об'ємів продажів. Ми купуємо клієнтів дешевше, ніж конкуренти.</p>
         </div>
       </article>
-      <article class="card case">
-        <img src="assets/img/case-4.webp" alt="Органічні охоплення публікацій" width="884" height="1920" loading="lazy">
-        <div class="body">
+      <article class="case-row">
+        <div class="case-media"><img src="assets/img/case-4.webp" alt="Органічні охоплення публікацій" width="884" height="1790" loading="lazy"></div>
+        <div class="case-body">
           <h3>Органічне охоплення (Reels)</h3>
           <p>Ми знаємо, як зламати алгоритми. Завдяки сценарній роботі та трендовому монтажу, цей кейс отримав тисячі безкоштовних охоплень. Це «теплий» трафік, який приходить завдяки контенту, а не лише платній рекламі.</p>
         </div>
