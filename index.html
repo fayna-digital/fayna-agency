@@ -43,6 +43,12 @@ img{max-width:100%;display:block}
 .skip:focus{left:12px;top:12px}
 .topbar{background:var(--forest);color:var(--gold);font-size:13px;letter-spacing:.04em;padding:9px 0;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 12px}
 .topbar i{font-style:normal;opacity:.45}
+.lang{display:inline-flex;gap:6px;align-items:center;margin-left:10px;font-weight:700;font-size:13px}
+.lang a{color:var(--gold);text-decoration:none;opacity:.6}
+.lang a[aria-current="true"]{opacity:1;text-decoration:underline;text-underline-offset:3px}
+.lang span{color:var(--gold);opacity:.4}
+@media (max-width:640px){.lang{font-size:12px;margin-left:0}}
+
 header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:12px}
 .logo{display:flex;align-items:center;text-decoration:none}
@@ -177,6 +183,8 @@ footer .muted{color:#9db8a7;font-size:13px;line-height:1.7}
   .topbar i{display:none}
 }
 </style>
+<link rel="alternate" hreflang="uk" href="https://fayna.agency/">
+<link rel="alternate" hreflang="pl" href="https://fayna.agency/pl.html">
 </head>
 <body>
 <a class="skip" href="#contact">До форми</a>
@@ -185,6 +193,7 @@ footer .muted{color:#9db8a7;font-size:13px;line-height:1.7}
     <span>🇵🇱 ПОЛЬСЬКА АГЕНЦІЯ</span><i>|</i>
     <span>🇺🇦 УКРАЇНСЬКА КОМАНДА</span><i>|</i>
     <span>🇪🇺 ПРАЦЮЄМО З ЄС</span>
+    <div class="lang"><a href="/" aria-current="true">UA</a><span>/</span><a href="pl.html" hreflang="pl">PL</a></div>
   </div>
 
 <header>
