@@ -1,1 +1,4 @@
+# Файли, дозволені до правки в поточній задачі (INC-498).
+# Порожній перелік = жодна правка в presentation/ не пройде.
 presentation/check_scope.py
+presentation/.scope
