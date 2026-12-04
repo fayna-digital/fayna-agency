@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>CampScout Marketplace — partnerstwo dla organizatorów</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#285642;--forest-dark:#1d4032;--green:#629A7C;--gold:#F7CB74;--light:#F0F6F2;--ink:#1c2a24;--muted:#5c6b63;--line:#d8e4dc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Montserrat",Arial,sans-serif;background:#dfe5e1;color:var(--ink)}
+.slide{
+  width:1280px;height:720px;background:#fff;position:relative;overflow:hidden;
+  padding:64px 76px;page-break-after:always;display:flex;flex-direction:column;
+}
+.slide:last-child{page-break-after:auto}
+.cover{background:var(--forest);color:#fff;justify-content:center}
+.cover .brand{font-size:15px;letter-spacing:.22em;color:var(--gold);font-weight:700;margin-bottom:26px}
+.cover h1{font-size:64px;line-height:1.05;letter-spacing:-.02em;max-width:900px}
+.cover h1 span{color:var(--gold)}
+.cover p{font-size:22px;color:#cfe0d5;margin-top:26px;max-width:760px;line-height:1.4}
+.cover .date{margin-top:44px;font-size:14px;color:#9db8a7;letter-spacing:.08em}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:18px}
+h2{font-size:42px;line-height:1.12;color:var(--forest-dark);letter-spacing:-.02em;max-width:1000px}
+.lead{font-size:20px;color:var(--muted);margin-top:18px;max-width:900px;line-height:1.5}
+.grid{display:grid;gap:18px;margin-top:40px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff}
+.card.light{background:var(--light);border-color:#cfe0d5}
+.card h3{font-size:20px;color:var(--forest);margin-bottom:10px}
+.card p{font-size:15.5px;color:var(--muted);line-height:1.5}
+.stat b{display:block;font-size:44px;color:var(--forest);letter-spacing:-.02em;line-height:1}
+.stat span{display:block;font-size:14px;color:var(--muted);margin-top:8px;line-height:1.4}
+.number{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--forest);color:#fff;font-weight:700;font-size:15px;margin-bottom:12px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+.step{border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--green);font-size:20px;font-weight:700}
+.step b{display:block;font-size:16px;color:var(--forest);margin-bottom:6px}
+.step span{font-size:14px;color:var(--muted);line-height:1.45}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.tier{border:1px solid var(--line);border-radius:20px;padding:30px}
+.tier.hot{border:2px solid var(--gold);background:#fffdf6}
+.tier .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:10px}
+.tier h3{font-size:24px;color:var(--forest-dark);margin-bottom:14px}
+.tier ul{list-style:none}
+.tier li{position:relative;padding-left:24px;font-size:15.5px;color:var(--ink);margin-bottom:9px;line-height:1.45}
+.tier li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.price{font-size:34px;color:var(--forest);font-weight:700;margin-top:14px}
+.price small{font-size:15px;color:var(--muted);font-weight:400}
+.footer{margin-top:auto;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px}
+.contact{background:var(--forest);color:#fff;justify-content:center}
+.contact h2{color:#fff;font-size:46px}
+.contact p{color:#cfe0d5;font-size:20px;margin-top:18px}
+.contact .big{margin-top:36px;font-size:26px;color:var(--gold)}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;margin-top:30px}
+.quote{background:var(--light);border-left:4px solid var(--gold);padding:22px 26px;border-radius:0 14px 14px 0;font-size:17px;color:var(--forest-dark);line-height:1.5}
+@page{size:1280px 720px;margin:0}
+@media print{body{background:#fff}.slide{margin:0}}
+</style>
+</head>
+<body>
+
+<section class="slide cover">
+  <div class="brand">CAMP SCOUT · MARKETPLACE</div>
+  <h1>Partnerstwo sprzedażowe<br><span>dla organizatorów obozów</span></h1>
+  <p>Docieramy do rodziców z Ukrainy, którzy szukają bezpiecznego wypoczynku dla dzieci. Państwa oferta, nasza społeczność.</p>
+  <div class="date">Grudzień 2026</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Dla kogo</div>
+  <h2>Dla organizatorów, którzy chcą docierać do rodziców z Ukrainy</h2>
+  <p class="lead">Rodzice z Ukrainy szukają obozów w Polsce i porównują je przede wszystkim pod kątem bezpieczeństwa. My jesteśmy tam, gdzie oni.</p>
+  <div class="grid g3">
+    <div class="card light"><h3>Obóz letni</h3><p>Turnusy w kraju i nad morzem, dla dzieci w wieku 7–16 lat.</p></div>
+    <div class="card light"><h3>Obóz zimowy</h3><p>Ferie, wyjazdy narciarskie i półkolonie w miastach.</p></div>
+    <div class="card light"><h3>Półkolonie</h3><p>Programy dzienne dla rodziców, którzy pracują w mieście.</p></div>
+  </div>
+  <div class="footer"><span>CampScout Marketplace</span><span>1 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Kim jesteśmy</div>
+  <h2>Nie pośrednik znikąd — organizator, który zna ten rynek</h2>
+  <div class="grid g4" style="margin-top:44px">
+    <div class="stat"><b>1 700</b><span>dzieci na naszych obozach przez 3 lata</span></div>
+    <div class="stat"><b>3 lata</b><span>własnej działalności organizatorskiej</span></div>
+    <div class="stat"><b>1 500</b><span>kontaktów rodziców w naszej bazie</span></div>
+    <div class="stat"><b>10 000</b><span>obserwujących na Instagramie</span></div>
+  </div>
+  <div class="quote" style="margin-top:44px">Prowadzimy też własną szkołę wychowawców — szkolimy kadry według polskiego standardu. Wiemy, jak wygląda obóz od kuchni, bo sami go prowadziliśmy.</div>
+  <div class="footer"><span>CampScout Marketplace</span><span>2 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Dlaczego my</div>
+  <h2>Nie jesteśmy Państwa konkurencją</h2>
+  <p class="lead">Zakończyliśmy organizowanie obozów. Zostaliśmy w branży jako kanał sprzedaży — i oddajemy Państwu to, co zbudowaliśmy.</p>
+  <div class="grid g2" style="margin-top:44px">
+    <div class="card"><h3>Nasze doświadczenie</h3><p>Znamy koszty, kadry, bezpieczeństwo i logistykę obozu. Rozumiemy Państwa ofertę i potrafimy ją pokazać rodzicom bez skrótów.</p></div>
+    <div class="card"><h3>Nasza społeczność</h3><p>1 500 kontaktów rodziców i 10 000 obserwujących — w dużej części rodziny z Ukrainy, które już korzystały z obozów.</p></div>
+  </div>
+  <div class="footer"><span>CampScout Marketplace</span><span>3 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Model współpracy</div>
+  <h2>Jesteśmy Państwa agentem sprzedaży</h2>
+  <div class="grid g3" style="margin-top:40px">
+    <div class="card light"><h3>Publikujemy</h3><p>Ofertę w katalogu CampScout: zdjęcia, program, terminy, ceny, warunki.</p></div>
+    <div class="card light"><h3>Promujemy</h3><p>W języku ukraińskim i polskim: Instagram, baza rodziców, katalog.</p></div>
+    <div class="card light"><h3>Rozliczamy</h3><p>Prowizja 3–10% tylko od rezerwacji potwierdzonych jako opłacone.</p></div>
+  </div>
+  <div class="quote" style="margin-top:40px">Pieniądze za obóz trafiają bezpośrednio do Państwa. Nie przyjmujemy płatności za organizatora — nie dotykamy Państwa pieniędzy.</div>
+  <div class="footer"><span>CampScout Marketplace</span><span>4 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Jak to działa</div>
+  <h2>Od danych do pierwszej rezerwacji</h2>
+  <div class="steps">
+    <div class="step"><b>Przesyłają Państwo ofertę</b><span>Termin, lokalizacja, ceny, program, zdjęcia.</span></div>
+    <div class="step"><b>Publikujemy w 48 h</b><span>Bezpłatnie, bez umowy i zobowiązań.</span></div>
+    <div class="step"><b>Promujemy</b><span>Instagram, baza 1 500 rodziców, katalog.</span></div>
+    <div class="step"><b>Rozliczamy</b><span>Prowizja od rezerwacji, które potwierdzą Państwo jako opłacone.</span></div>
+  </div>
+  <p class="lead" style="margin-top:36px">Pierwsza oferta jest testem: widzą Państwo, jak wygląda prezentacja i ile daje, zanim zdecydują się na kolejne.</p>
+  <div class="footer"><span>CampScout Marketplace</span><span>5 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Bezpieczeństwo</div>
+  <h2>Dla rodziców z Ukrainy bezpieczeństwo jest pierwsze</h2>
+  <p class="lead">Dlatego w prezentacji oferty pokazujemy to, o co pytają najczęściej — i czego szukają, zanim zadzwonią.</p>
+  <div class="grid g2" style="margin-top:36px">
+    <div class="card"><h3>Kadra</h3><p>Kwalifikacje wychowawców, kierownik obozu, opieka medyczna, proporcje opiekunów do dzieci.</p></div>
+    <div class="card"><h3>Warunki</h3><p>Zakwaterowanie, wyżywienie, transport, ubezpieczenie NNW i OC.</p></div>
+    <div class="card"><h3>Kontakt z rodzicem</h3><p>Jasny kanał kontaktu, informacje w języku ukraińskim, potwierdzenie rezerwacji.</p></div>
+    <div class="card"><h3>Zaufanie</h3><p>Regulamin, warunki anulacji, dane organizatora — wszystko widoczne na karcie oferty.</p></div>
+  </div>
+  <div class="footer"><span>CampScout Marketplace</span><span>6 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Warianty</div>
+  <h2>Dwa sposoby współpracy</h2>
+  <div class="tiers">
+    <div class="tier">
+      <div class="tag">Wariant podstawowy</div>
+      <h3>Bezpłatna obecność</h3>
+      <ul>
+        <li>publikacja i aktualizacja ofert</li>
+        <li>obecność w katalogu CampScout</li>
+        <li>obsługa zapytań i rezerwacji</li>
+        <li>prowizja 3–10% tylko od opłaconych rezerwacji</li>
+      </ul>
+      <div class="price">0 zł <small>na start</small></div>
+    </div>
+    <div class="tier hot">
+      <div class="tag">Pakiet Promo</div>
+      <h3>Szersza promocja</h3>
+      <ul>
+        <li>wszystko z wariantu podstawowego</li>
+        <li>posty na Instagramie (10 000 obserwujących)</li>
+        <li>wysyłka do bazy 1 500 rodziców</li>
+        <li>wyróżnienie oferty na stronie głównej</li>
+        <li>artykuł o Państwa obozie i miejscu</li>
+      </ul>
+      <div class="price">99 zł <small>za rok · umowy do 31.12.2026</small></div>
+    </div>
+  </div>
+  <div class="footer"><span>CampScout Marketplace</span><span>7 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Czego potrzebujemy</div>
+  <h2>Jedna oferta, żeby zacząć</h2>
+  <div class="grid g3" style="margin-top:36px">
+    <div class="card light"><h3>O obozie</h3><p>Nazwa, termin i turnusy, lokalizacja, zakwaterowanie, wiek uczestników, program.</p></div>
+    <div class="card light"><h3>O cenie</h3><p>Cennik, świadczenia w cenie, warunki anulacji, sposób płatności dla rodziców.</p></div>
+    <div class="card light"><h3>Materiały</h3><p>Minimum 5 zdjęć, logo, regulamin, dane firmy i NIP.</p></div>
+  </div>
+  <p class="lead" style="margin-top:36px">Resztą zajmujemy się sami: przygotowaniem karty, publikacją, promocją i obsługą zapytań.</p>
+  <div class="footer"><span>CampScout Marketplace</span><span>8 / 9</span></div>
+</section>
+
+<section class="slide contact">
+  <div class="eyebrow" style="color:var(--gold)">Następny krok</div>
+  <h2>Przyślijcie jedną ofertę —<br>opublikujemy ją bezpłatnie</h2>
+  <p>W 48 godzin, bez umowy i bez zobowiązań. Zobaczą Państwo efekt i zdecydują, czy chcą publikować kolejne turnusy.</p>
+  <div class="big">[imię i nazwisko] · [telefon] · [e-mail]</div>
+</section>
+
+</body>
+</html>

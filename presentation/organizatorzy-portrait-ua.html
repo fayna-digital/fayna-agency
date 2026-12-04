@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>CampScout Marketplace — пропозиція для організаторів таборів</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Montserrat";src:url("assets/fonts/Montserrat-Medium.ttf") format("truetype");font-weight:500;font-style:normal}
+@font-face{font-family:"Montserrat";src:url("assets/fonts/Montserrat-Bold.ttf") format("truetype");font-weight:700;font-style:normal}
+@font-face{font-family:"DragUScript";src:url("assets/fonts/draguscript_book.ttf") format("truetype");font-weight:400;font-style:normal}
+
+:root{
+--cream:#E7DED0;
+--card:#FBF8F1;
+--ink:#33322F;
+--muted:#6E5F49;
+--line:#D5C8B2;
+--accent:#CD4506;
+--gold:#B9924F;
+--gold-light:#F0C06A;
+--teal:#10898B;
+--charcoal:#33322F
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Montserrat",Arial,sans-serif;font-weight:500;background:#cfc6b6;color:var(--ink)}
+.page{width:210mm;height:297mm;background:var(--cream);position:relative;overflow:hidden;padding:17mm 16mm 12mm;page-break-after:always;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+.eyebrow{font-family:"Montserrat",Arial,sans-serif;font-size:7.6pt;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:3.5mm}
+h2{font-size:20.5pt;line-height:1.14;color:var(--ink);letter-spacing:-.015em;font-weight:700}
+.lead{font-size:10.2pt;color:var(--muted);margin-top:3.5mm;line-height:1.5}
+.footer{margin-top:auto;font-size:7.2pt;color:var(--muted);display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:2.5mm;line-height:1.3}
+.footer img{width:24mm;display:block;opacity:.92}
+.footer .fmail{margin-left:5mm;letter-spacing:.02em}
+.footer .fnum{font-weight:700;color:var(--ink)}
+
+.cover{padding:0;background:var(--charcoal)}
+.cover-shot{height:148mm;overflow:hidden;flex:none}
+.cover-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.cover-body{flex:1;padding:11mm 18mm 12mm;color:#F3EDE2;display:flex;flex-direction:column;justify-content:center;position:relative}
+.cover-logo{width:74mm;display:block}
+.cover .script{font-family:"DragUScript",cursive;font-size:31pt;color:var(--gold-light);margin-top:6mm;line-height:1}
+.cover h1{font-size:26pt;line-height:1.1;letter-spacing:-.015em;margin-top:3.5mm;color:#F6F1E6}
+.cover h1 span{color:var(--gold-light)}
+.cover p{font-size:10.5pt;color:#CDC3B2;margin-top:5mm;line-height:1.5;max-width:148mm}
+.cover .date{position:absolute;left:18mm;bottom:11mm;font-size:7.6pt;color:#9E9585;letter-spacing:.14em;text-transform:uppercase}
+.cover .site{position:absolute;right:18mm;bottom:11mm;font-size:7.6pt;color:#9E9585;letter-spacing:.1em}
+.cover .meta{margin-top:10mm;font-size:7.2pt;letter-spacing:.18em;text-transform:uppercase;color:#8F8778}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm;margin-top:7mm}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:3mm;padding:4.5mm 5.5mm}
+.stat b{display:block;font-size:22pt;color:var(--accent);line-height:1;font-weight:700}
+.stat span{display:block;font-size:8.2pt;color:var(--muted);margin-top:2mm;line-height:1.35}
+.quote{font-size:11.6pt;color:var(--ink);line-height:1.45;margin-top:6mm;font-weight:700}
+.note{background:var(--card);border-left:1mm solid var(--gold);border-radius:0 2.5mm 2.5mm 0;padding:3.5mm 4.5mm;font-size:8.8pt;color:var(--ink);line-height:1.45;margin-top:5mm}
+
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:6mm}
+.strip img,.duo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:2.5mm}
+.strip div{height:41mm;overflow:hidden;border-radius:2.5mm}
+.wide-photo{height:100mm;overflow:hidden;border-radius:2.5mm;margin-top:auto}
+.wide-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:5mm}
+.duo div{height:62mm;overflow:hidden;border-radius:2.5mm}
+.cap{font-size:7.8pt;color:var(--muted);margin-top:2.5mm;line-height:1.4}
+
+.shot{border:1px solid var(--line);border-radius:2.5mm;overflow:hidden;margin-top:5mm;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.shot.narrow img{width:150mm;margin:0 auto}
+.shot.narrow{display:flex;justify-content:center}
+
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:5mm}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:2.5mm;padding:3.5mm 4mm}
+.fact b{display:block;font-size:9.6pt;color:var(--ink);line-height:1.2;font-weight:700}
+.fact span{display:block;font-size:8pt;color:var(--muted);margin-top:1.5mm;line-height:1.35}
+
+.rows{display:grid;gap:3mm;margin-top:5mm}
+.row-item{background:var(--card);border:1px solid var(--line);border-radius:2.5mm;padding:4mm 4.5mm}
+.row-item .tag{display:inline-block;font-size:6.6pt;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:1.5mm}
+.row-item h3{font-size:10.8pt;color:var(--ink);margin-bottom:1.5mm;font-weight:700}
+.row-item p{font-size:8.6pt;color:var(--muted);line-height:1.42}
+
+.tiers{display:grid;gap:3mm;margin-top:5mm}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:2.5mm;padding:6mm 5.5mm}
+.tier.hot{border:0.9mm solid var(--gold);background:#FBF6EA}
+.tier h3{font-size:12pt;color:var(--ink);margin-bottom:2.5mm;font-weight:700}
+.tier ul{list-style:none}
+.tier li{position:relative;padding-left:5mm;font-size:8.8pt;margin-bottom:2mm;line-height:1.4;color:var(--muted)}
+.tier li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+.price{font-size:16pt;color:var(--accent);font-weight:700;margin-top:3.5mm}
+.price small{font-size:8.4pt;color:var(--muted);font-weight:500}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:7mm}
+.step{border-top:1.6px solid var(--gold);padding-top:2.5mm}
+.step b{display:block;font-size:8.4pt;color:var(--ink);line-height:1.3}
+.step span{display:block;font-size:7.8pt;color:var(--muted);margin-top:1mm;line-height:1.35}
+
+.cta{margin-top:auto;background:var(--charcoal);color:#F3EDE2;border-radius:2.5mm;padding:6mm 6mm;display:grid;grid-template-columns:1fr 26mm;gap:5mm;align-items:center}
+.cta strong{display:block;font-size:12.4pt;margin-bottom:2.5mm;color:#F6F1E6}
+.cta p{font-size:9pt;color:#C9BFAC;line-height:1.5}
+.cta .link{display:block;margin-top:3mm;font-size:9.6pt;color:var(--gold-light);font-weight:700;letter-spacing:.02em;text-decoration:none}
+.cta .who{margin-top:3mm;font-size:8.6pt;color:#A99F8D}
+.cta .who .fill{border-bottom:1px dashed var(--gold);color:var(--gold-light);padding:0 1.5mm}
+.qr{background:#fff;padding:2mm;border-radius:2mm}
+.qr img{display:block;width:100%;height:auto}
+.fill{border-bottom:1px dashed var(--gold);color:var(--accent);padding:0 2mm}
+
+
+.gift{position:relative;margin-top:9mm;background:#FCF7EB;border:0.9mm solid var(--gold);border-radius:3mm;padding:9mm 6.5mm 7mm;display:grid;grid-template-columns:50mm 1fr;gap:7mm}
+.ribbon{position:absolute;top:-4.4mm;left:7mm;background:var(--accent);color:#FFF6E8;font-size:6.9pt;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:1.7mm 3.2mm;border-radius:1mm}
+.gift-left{border-right:1px solid var(--line);padding-right:6mm}
+.gift-name{font-size:8.6pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.gift-amount{font-size:40pt;line-height:1;font-weight:700;color:var(--accent);margin-top:2.5mm;white-space:nowrap}
+.gift-per{font-size:9pt;color:var(--muted);margin-top:1.5mm}
+.gift-old{margin-top:3mm;font-size:9.5pt;color:var(--muted)}
+.gift-was{font-size:7.4pt;color:var(--muted);margin-top:1.5mm;line-height:1.35}
+.gift-sub{font-size:7.2pt;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:2.5mm}
+.gift-list ul{list-style:none}
+.gift-list li{position:relative;padding-left:5mm;font-size:8.7pt;line-height:1.38;margin-bottom:1.7mm;color:var(--ink)}
+.gift-list li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+.everyone{margin-top:4mm;background:var(--card);border:1px solid var(--line);border-radius:2.5mm;padding:4mm 4.5mm;font-size:8.5pt;line-height:1.45;color:var(--muted)}
+.everyone b{color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm;margin-top:6mm}
+.card3{background:var(--card);border:1px solid var(--line);border-radius:2.5mm;padding:4.5mm 4mm}
+.card3 b{display:block;font-size:9pt;color:var(--accent);line-height:1.25}
+.card3 span{display:block;font-size:8.1pt;color:var(--muted);margin-top:1.8mm;line-height:1.4}
+.lang{margin-top:6mm;background:var(--card);border-left:1mm solid var(--teal);border-radius:0 2.5mm 2.5mm 0;padding:4.5mm 5mm}
+.lang h3{font-size:10.4pt;color:var(--ink);margin-bottom:1.5mm;font-weight:700}
+.lang p{font-size:8.5pt;color:var(--muted);line-height:1.45}
+.langs{display:flex;flex-wrap:wrap;gap:2mm;margin-top:3mm}
+.lang-chip{font-size:7pt;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:10mm;padding:1.1mm 2.8mm;color:var(--muted)}
+.cover-body:after{content:"";position:absolute;left:7mm;right:7mm;top:7mm;bottom:7mm;border:.28mm solid rgba(240,192,106,.30);border-radius:1.5mm;pointer-events:none}
+.gift-star{position:absolute;right:7mm;top:6mm;width:9mm;opacity:.85}
+
+
+.cmp{width:100%;border-collapse:collapse;margin-top:6mm;font-size:8.4pt}
+.cmp th{font-size:7.2pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:left;padding:0 0 2.5mm;border-bottom:1px solid var(--line)}
+.cmp th:nth-child(2),.cmp th:nth-child(3),.cmp td:nth-child(2),.cmp td:nth-child(3){text-align:center}
+.cmp td{padding:2.2mm 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.cmp td:first-child{color:var(--muted)}
+.cmp .yes{color:var(--teal);font-weight:700}
+.cmp .no{color:#BFB3A0}
+.cmp tr.hl td{background:#FCF6E9}
+.season{font-family:"DragUScript",cursive;font-size:19pt;color:var(--gold);text-align:center;margin-top:6mm;line-height:1.1}
+
+
+.week{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:6mm}
+.week-item{border-left:1.6px solid var(--gold);padding-left:3mm}
+.week-item b{display:block;font-size:8.2pt;color:var(--accent);letter-spacing:.02em}
+.week-item span{display:block;font-size:7.7pt;color:var(--muted);margin-top:1.2mm;line-height:1.38}
+
+
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:4mm 7mm;margin-top:6mm}
+.faq-item b{display:block;font-size:8.4pt;color:var(--ink);line-height:1.3}
+.faq-item span{display:block;font-size:7.9pt;color:var(--muted);margin-top:1.2mm;line-height:1.42}
+
+@page{size:A4 portrait;margin:0}
+@media print{body{background:#fff}.page{margin:0}}
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="cover-shot"><img src="assets/photo-cover.jpg" alt="Група дітей CampScout у горах"></div>
+  <div class="cover-body">
+    <img class="cover-logo" src="assets/logo-gold.png" alt="CampScout"><div class="script">Запрошуємо до співпраці</div>
+    <h1>Партнерство з продажу<br><span>для організаторів таборів</span></h1>
+    <p>Ми доходимо до батьків з України, які шукають безпечний відпочинок для дітей. Ваша пропозиція, наша спільнота.</p>
+    <div class="meta">Odoo 18 · каталог · бронювання · кабінет організатора</div>
+    <div class="date">Грудень 2026 · Новий рік 2027</div><div class="site">fayna.agency</div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">Хто ми</div>
+  <h2>Організатор, який знає цей ринок зсередини</h2>
+  <p class="lead">З 2023 року проводимо табори в Польщі. До того — багаторічний досвід у скаутських таборах в Україні.</p>
+  <div class="stats">
+    <div class="stat"><b>1 700</b><span>дітей на наших таборах</span></div>
+    <div class="stat"><b>2023</b><span>від цього року працюємо в Польщі</span></div>
+    <div class="stat"><b>1 500</b><span>контактів батьків у базі</span></div>
+    <div class="stat"><b>10 000</b><span>підписників в Instagram</span></div>
+  </div>
+  <div class="quote">«Ми знаємо табір з обох боків: і як організатор, і як вихователь».</div>
+  <div class="note">Ми маємо власну школу вихователів і навчаємо кадри за польським стандартом. Таборів уже не організовуємо, але залишилися в галузі як канал продажу.</div>
+  <div class="wide-photo"><img src="assets/photo-wide.jpg" alt="Діти на таборі CampScout у горах"></div>
+  <p class="cap">Наші табори: Бескиди, Карпати, Помор’я. Фото з архіву CampScout.</p>
+  <div class="footer"><img src="assets/logo-color.png" alt="CampScout"><span class="fmail">campscout.pl · obozy@campscout.pl</span><span class="fnum">2</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">Marketplace на практиці</div>
+  <h2>Каталог, у якому батьки знайдуть і порівняють пропозиції</h2>
+  <div class="shot"><img src="assets/catalog_crop.png" alt="Каталог таборів CampScout"></div>
+  <p class="cap">32 програми. Фільтри за сезоном, регіоном, віком, ціною та типом табору. Кожна картка веде до змін, вільних місць і заявки — без створення акаунта.</p>
+  <div class="note" style="margin-top:auto">Це робоча система, а не макет: каталог, картка табору, бронювання й кабінет організатора — в одному середовищі.</div>
+  <div class="footer"><img src="assets/logo-color.png" alt="CampScout"><span class="fmail">campscout.pl · obozy@campscout.pl</span><span class="fnum">3</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">Бронювання й згоди</div>
+  <h2>Батьки надсилають заявку, організатор підтверджує</h2>
+  <div class="shot narrow"><img src="assets/booking_crop.png" alt="Форма бронювання CampScout"></div>
+  <p class="cap">Зміна 01.07–10.07.2027 · 3300 PLN · 21 вільне місце. Батьки заповнюють дані опікуна й дитини та три обов’язкові згоди; згоду на маркетинг можна відкликати.</p>
+  <div class="note">Гроші за табір надходять безпосередньо організатору. CampScout передає заявку й не приймає оплату за табір.</div>
+  <div class="footer"><img src="assets/logo-color.png" alt="CampScout"><span class="fmail">campscout.pl · obozy@campscout.pl</span><span class="fnum">4</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">Кабінет організатора</div>
+  <h2>Організатор бачить свої табори, бронювання й комісію</h2>
+  <div class="shot"><img src="assets/agency_crop.png" alt="Кабінет організатора CampScout"></div>
+  <p class="cap">Панель показує нові заявки, заповненість змін і комісію. Заявка з форми потрапляє сюди одразу — організатор підтверджує або відхиляє.</p>
+  <div class="facts">
+    <div class="fact"><b>4 з 5 — верифікація</b><span>договір, e-mail, телефон, KYC, картка</span></div>
+    <div class="fact"><b>1 — нова заявка</b><span>з форми, з даними дитини й опікуна</span></div>
+    <div class="fact"><b>0,00 zł — комісія</b><span>нараховується після підтвердження місця</span></div>
+    <div class="fact"><b>Autopay</b><span>автоматичний розрахунок після підключення картки</span></div>
+  </div>
+  <div class="footer"><img src="assets/logo-color.png" alt="CampScout"><span class="fmail">campscout.pl · obozy@campscout.pl</span><span class="fnum">5</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">Наш операційний досвід</div>
+  <h2>Те, що ми напрацювали у власних таборах</h2>
+  <p class="lead">Ці рішення працюють у нас на практиці. Переносимо їх у панель Odoo — це наступний етап розвитку платформи.</p>
+  <div class="rows">
+    <div class="row-item" style="border-color:#cfe0d5;background:#fbfdfb">
+      <div class="tag" style="color:var(--forest)">Працює вже зараз</div>
+      <h3>Згоди під час бронювання</h3>
+      <p>Регламент, політика приватності й підтвердження опікуна збираються у формі; згоду на маркетинг можна відкликати.</p>
+    </div>
+    <div class="row-item">
+      <div class="tag">Впровадимо в панелі</div>
+      <h3>Онлайн-картка учасника</h3>
+      <p>Дані учасника, згоди, медична інформація та контакт опікуна — заповнює батько, організатор бачить усе без паперу.</p>
+    </div>
+    <div class="row-item">
+      <div class="tag">Впровадимо в панелі</div>
+      <h3>Щоденник вихователя</h3>
+      <p>Щоденні записи кадрів, відвідуваність, інциденти й зауваження — в одному місці, замість зошита й телефонних дзвінків.</p>
+    </div>
+    <div class="row-item">
+      <div class="tag">Впровадимо в панелі</div>
+      <h3>Щоденник і звіт із голосу</h3>
+      <p>Вихователь надиктовує звіт, AI упорядковує його в щоденник і звіт для організатора. Організатор бачить, що відбувається в таборі, майже в реальному часі.</p>
+    </div>
+  </div>
+  <div class="duo">
+    <div><img src="assets/photo-practice-1.jpg" alt="Кадри й діти в горах"></div>
+    <div><img src="assets/photo-practice-2.jpg" alt="Вихователька з дітьми в лісі"></div>
+  </div>
+  <p class="cap">Кадри й діти в наших таборах — із цієї практики постають процедури, які ми переносимо в панель. Кажемо відкрито: це план розвитку, а не функція, яку можна показати в системі вже сьогодні.</p>
+  <div class="footer"><img src="assets/logo-color.png" alt="CampScout"><span class="fmail">campscout.pl · obozy@campscout.pl</span><span class="fnum">6</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">Новорічний подарунок</div>
+  <h2>Пакет Promo за 99 zł — на весь сезон 2027</h2>
+  <p class="lead">Річна ціна діє до 31.12.2026. Це подарунок організаторам, які заходять з нами в перший сезон.</p>
+
+  <div class="gift">
+    <div class="ribbon">Новорічний подарунок · до 31.12.2026</div>
+    <svg class="gift-star" viewBox="0 0 24 24" fill="none" stroke="#B9924F" stroke-width="1.2"><path d="M4 10h16v10H4z"/><path d="M2 10h20v3H2z"/><path d="M12 10v10"/><path d="M12 10c-4 0-5-6-1.5-6 2 0 1.5 6 1.5 6zm0 0c4 0 5-6 1.5-6-2 0-1.5 6-1.5 6z"/></svg>
+    <div class="gift-left">
+      <div class="gift-name">Пакет Promo</div>
+      <div class="gift-amount">99 zł</div>
+      <div class="gift-per">за рік — замість <s>149 zł</s></div>
+      <div class="gift-was">разовий платіж, без абонплати й без зобов’язань на наступний рік</div>
+    </div>
+    <div class="gift-list">
+      <div class="gift-sub">Що входить у подарунок</div>
+      <ul>
+        <li><b>Публікація всіх змін</b> протягом року, без обмежень</li>
+        <li><b>Виділення на головній сторінці</b> каталогу</li>
+        <li><b>Пости в Instagram</b> — 10 000 підписників</li>
+        <li><b>Прямий ефір в Instagram</b> з вашим табором — розмова з організатором</li>
+        <li><b>Персональна розсилка</b> на базу 1 500 батьків</li>
+        <li><b>Стаття</b> про табір і локацію в нашому блозі</li>
+        <li><b>Статус Організатора-засновника</b> — першість у каталозі</li>
+      </ul>
+    </div>
+  </div>
+
+  <table class="cmp">
+    <thead><tr><th>Що ви отримуєте</th><th>Безкоштовно</th><th>Пакет Promo</th></tr></thead>
+    <tbody>
+      <tr><td>Публікація оферти й змін</td><td class="yes">✓</td><td class="yes">✓ без обмежень</td></tr>
+      <tr><td>Місце в каталозі</td><td class="yes">✓</td><td class="yes">✓ виділене</td></tr>
+      <tr><td>Пост в Instagram (10 000 підписників)</td><td class="yes">✓</td><td class="yes">✓ серія постів</td></tr>
+      <tr><td>Прямий ефір в Instagram з вашим табором</td><td class="no">—</td><td class="yes">✓</td></tr>
+      <tr><td>Розсилка на базу 1 500 батьків</td><td class="no">—</td><td class="yes">✓ персональна</td></tr>
+      <tr><td>Стаття про табір і локацію</td><td class="no">—</td><td class="yes">✓</td></tr>
+      <tr><td>Статус Організатора-засновника</td><td class="no">—</td><td class="yes">✓</td></tr>
+      <tr><td>Комісія</td><td>3–10% від оплачених</td><td>3–10% від оплачених</td></tr>
+    </tbody>
+  </table>
+  <div class="note" style="margin-top:5mm">Гроші за табір надходять безпосередньо вам — ми не приймаємо оплату за організатора. Платіж за пакет разовий, без абонплати.</div>
+  <p class="season">Бажаємо спокійних свят і доброго сезону 2027.</p>
+  <div class="footer"><img src="assets/logo-color.png" alt="CampScout"><span class="fmail">campscout.pl · obozy@campscout.pl</span><span class="fnum">7</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">Як починаємо</div>
+  <h2>Перші табори публікуємо ми. Далі ведете ви самі.</h2>
+  <div class="three">
+    <div class="card3"><b>1. Публікуємо ми</b><span>Ви надсилаєте дати, ціни, програму та фото — ми створюємо оферту й публікуємо її за 48 годин.</span></div>
+    <div class="card3"><b>2. Навчання 20 хвилин</b><span>Показуємо панель: зміни, фото, ціни, публікація. Запис лишається у вас.</span></div>
+    <div class="card3"><b>3. Далі — самостійно</b><span>Редагування оферти, нові зміни, заміна фото, зняття з публікації — без листування з нами.</span></div>
+  </div>
+
+  <div class="lang">
+    <h3>Каталог говорить мовою організаторів</h3>
+    <p>Сьогодні польська й українська. Коли долучиться перший організатор з Німеччини, запускаємо німецьку версію — і так з кожною країною. Odoo підтримує будь-яку кількість мов, тож каталог росте разом з вами.</p>
+    <div class="langs">
+      <span class="lang-chip">Polski</span>
+      <span class="lang-chip">Українська</span>
+      <span class="lang-chip">Deutsch — після першого організатора</span>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="week-item"><b>День 1</b><span>розмова 15 хвилин, узгоджуємо зміни й ціни</span></div>
+    <div class="week-item"><b>День 2</b><span>оферта в каталозі, надсилаємо вам посилання</span></div>
+    <div class="week-item"><b>День 3</b><span>пости й дата ефіру в Instagram</span></div>
+    <div class="week-item"><b>Тиждень 2</b><span>навчання з панеллю, запис лишається у вас</span></div>
+  </div>
+
+  <div class="faq">
+    <div class="faq-item"><b>Чи потрібна нам власна система бронювання?</b><span>Ні. Заявки й бронювання обслуговує панель CampScout; ви підтверджуєте місця й приймаєте оплату.</span></div>
+    <div class="faq-item"><b>Хто виставляє документ продажу батькам?</b><span>Організатор. Гроші й розрахунок ідуть безпосередньо між батьками та вами.</span></div>
+    <div class="faq-item"><b>Що з даними й згодами?</b><span>Згоди збираємо у формі бронювання; дані служать лише обробці заявки.</span></div>
+    <div class="faq-item"><b>Чи є ексклюзивність?</b><span>Ні. Співпраця без ексклюзивності й без зобов’язань на наступний рік.</span></div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <strong>Перший крок: одна пропозиція</strong>
+      <p>Публікуємо її безкоштовно за 48 годин, без договору й зобов’язань. Достатньо дат, цін, програми та фото.</p>
+      <a class="link" href="http://fayna.agency/">Форма заявки: fayna.agency</a>
+      <p class="who"><span class="fill">[ім’я та прізвище]</span> · <span class="fill">[телефон]</span> · <span class="fill">[e-mail]</span></p>
+    </div>
+    <div class="qr"><img src="assets/qr-ua.png" alt="QR-код на форму заявки"></div>
+  </div>
+  <div class="footer"><img src="assets/logo-color.png" alt="CampScout"><span class="fmail">campscout.pl · obozy@campscout.pl</span><span class="fnum">8</span></div>
+</section>
+
+</body>
+</html>
